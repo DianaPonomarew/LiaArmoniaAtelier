@@ -52,16 +52,17 @@ function validate(b) {
   if (!Array.isArray(b.experiences) || b.experiences.length < 1 || b.experiences.length > EXPERIENCES.length || b.experiences.some(x => !EXPERIENCES.includes(x))) throw new Error('Please select the experiences your property actually hosts.');
   data.experiences = [...new Set(b.experiences)];
   for (const key of ['seated_capacity', 'standing_capacity', 'rooms', 'sleeps']) data[key] = integer(b[key], key.replaceAll('_', ' '));
-  if (!data.seated_capacity && !data.standing_capacity && data.capacity_notes.length < 5 && !data.experiences.includes('Guest accommodation')) throw new Error('Please add a capacity or a short capacity note.');
+  if (!data.seated_capacity || data.seated_capacity < 1) throw new Error('Please enter maximum seated guest capacity.');
   if (!['Available', 'Partially available', 'Not available', 'Please discuss with us'].includes(data.exclusive_use)) throw new Error('Please select an exclusive-use option.');
-  data.image_layout = b.image_layout === 'hero_and_gallery' ? 'hero_and_gallery' : 'legacy_gallery';
-  if (data.image_layout === 'hero_and_gallery') {
+  data.image_layout = b.image_layout === 'media_folder' ? 'media_folder' : b.image_layout === 'hero_and_gallery' ? 'hero_and_gallery' : 'legacy_gallery';
+  if (data.image_layout === 'hero_and_gallery' || data.image_layout === 'media_folder') {
     if (data.short_description.length < 20 || data.short_description.split(/\s+/).length > 25) throw new Error('Please introduce the property in one sentence, using 20–160 characters and no more than 25 words.');
   } else if (data.description.length < 50) throw new Error('Please tell us a little more about the property (at least 50 characters).');
   if (data.image_credit.length < 3) throw new Error('Please include the photography credits.');
   data.website = url(b.website, 'your website');
   data.brochure_url = url(b.brochure_url, 'your brochure or floor plan');
-  data.media_url = url(b.media_url, 'your additional image folder');
+  data.media_url = url(b.media_url, 'your image folder');
+  if (data.image_layout === 'media_folder' && (!data.media_url || (Array.isArray(b.photo_names) && b.photo_names.length))) throw new Error('Please provide a shared media folder instead of direct uploads.');
   data.image_filenames = (Array.isArray(b.photo_names) ? b.photo_names : []).slice(0, 7).map(name => clean(name, 200));
   if (data.image_layout === 'hero_and_gallery') {
     if (!Array.isArray(b.photo_names) || b.photo_names.length < 4 || b.photo_names.length > 7 || data.image_filenames.some(name => !name)) throw new Error('Please select one main image and 3–6 separate gallery images.');
@@ -179,7 +180,7 @@ export default async function venueOnboarding(req, res) {
     if (!record) return res.status(404).json({ ok: false, error: 'Submission not found' });
     if (b.action === 'photo') {
       if (record.status !== 'uploading') return res.status(409).json({ ok: false, error: 'This submission has already been finalized.' });
-      const limit = record.image_layout === 'hero_and_gallery' ? record.image_filenames.length : 6;
+      const limit = record.image_layout === 'media_folder' ? 0 : record.image_layout === 'hero_and_gallery' ? record.image_filenames.length : 6;
       if (!Number.isInteger(b.number) || b.number < 0 || b.number >= limit) return res.status(400).json({ ok: false, error: 'Please check your main image and gallery selection.' });
       const base64 = String(b.base64 || '');
       if (base64.length > 1350000) return res.status(413).json({ ok: false, error: 'The compressed photograph is too large.' });
@@ -192,7 +193,7 @@ export default async function venueOnboarding(req, res) {
     if (!['uploading', 'submitted'].includes(record.status)) return res.status(409).json({ ok: false, error: 'This submission cannot be changed.' });
     const photos = await photosFor(id);
     const separateImages = record.image_layout === 'hero_and_gallery';
-    if (photos.length < (separateImages ? 4 : 3) || photos.length > (separateImages ? 7 : 6) || (separateImages && photos.length !== record.image_filenames.length) || photos.some((number, index) => number !== index)) return res.status(400).json({ ok: false, error: separateImages ? 'Please finish uploading your main image and all 3–6 gallery images.' : 'Please finish uploading 3 to 6 photographs, including the lead image.' });
+    if (record.image_layout !== 'media_folder' && (photos.length < (separateImages ? 4 : 3) || photos.length > (separateImages ? 7 : 6) || (separateImages && photos.length !== record.image_filenames.length) || photos.some((number, index) => number !== index))) return res.status(400).json({ ok: false, error: separateImages ? 'Please finish uploading your main image and all 3–6 gallery images.' : 'Please finish uploading 3 to 6 photographs, including the lead image.' });
     const agreement = await acceptCompletedAgreement(record);
     const finalizedAt = record.status === 'submitted' ? record.submitted_at : new Date().toISOString();
     if (agreement) {
@@ -200,7 +201,7 @@ export default async function venueOnboarding(req, res) {
       record.referral_status = 'expressly_accepted_displayed_schedule';
     }
     if (record.status === 'uploading') {
-      record = { ...record, status: 'submitted', image_count: photos.length, main_image_uploaded: true, gallery_image_count: photos.length - 1, submitted_at: finalizedAt, updated_at: finalizedAt };
+      record = { ...record, status: 'submitted', image_count: photos.length, main_image_uploaded: photos.length > 0, gallery_image_count: Math.max(0, photos.length - 1), submitted_at: finalizedAt, updated_at: finalizedAt };
       await save(record);
     }
     if (!record.notification_sent_at) {
