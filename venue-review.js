@@ -20,12 +20,13 @@
   }).then(profile => {
     document.getElementById('venueTitle').textContent = profile.venue_name;
     loading.textContent = [profile.city, profile.region, profile.country].filter(Boolean).join(', ');
-    document.getElementById('reviewMainImage').src = endpoint + '&action=photo&number=0';
+    document.getElementById('reviewMainImage').hidden = !profile.image_count;
+    if (profile.image_count) document.getElementById('reviewMainImage').src = endpoint + '&action=photo&number=0';
     document.getElementById('reviewMainImage').alt = profile.venue_name + ' · main image';
     document.getElementById('reviewFeatureName').textContent = profile.venue_name;
     document.getElementById('reviewDestination').textContent = [profile.city, profile.country].filter(Boolean).join(' · ');
     document.getElementById('reviewShortIntro').textContent = profile.short_description || profile.description.slice(0, 160);
-    document.getElementById('reviewMainCaption').textContent = 'Main image' + (profile.image_filenames?.[0] ? ' · ' + profile.image_filenames[0] : '');
+    document.getElementById('reviewMainCaption').textContent = profile.image_count ? 'Main image' + (profile.image_filenames?.[0] ? ' · ' + profile.image_filenames[0] : '') : 'Photography supplied via shared media folder — see private correspondence.';
     const property = document.getElementById('propertyFacts'), contact = document.getElementById('privateFacts');
     for (const [label, key] of [['Property type', 'venue_type'], ['Experiences', 'experiences'], ['Seated capacity', 'seated_capacity'], ['Standing capacity', 'standing_capacity'], ['Capacity notes', 'capacity_notes'], ['On-site rooms', 'rooms'], ['On-site guests', 'sleeps'], ['Accommodation', 'accommodation_notes'], ['Exclusive use', 'exclusive_use'], ['Seasonality & restrictions', 'seasonality'], ['Property story', 'description'], ['Signature spaces', 'highlights']]) add(property, label, profile[key]);
     for (const [label, key] of [['Contact name', 'contact_name'], ['Business email', 'email'], ['Phone / WhatsApp', 'phone'], ['Instagram', 'instagram'], ['Indicative pricing', 'pricing_notes']]) add(contact, label, profile[key]);
