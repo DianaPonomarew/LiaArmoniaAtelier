@@ -40,12 +40,13 @@
     if (index === 1) {
       const experiences = [...form.querySelectorAll('[name=experiences]:checked')].map(e => e.value);
       if (!experiences.length) { focusInvalid(document.getElementById('experiences').querySelector('input'), 'Please select at least one experience your property hosts.'); return false; }
-      if (!Number(form.elements.seated_capacity.value) && !Number(form.elements.standing_capacity.value) && form.elements.capacity_notes.value.trim().length < 5 && !experiences.includes('Guest accommodation')) { focusInvalid(form.elements.capacity_notes, 'Please add a capacity or a short capacity note.'); return false; }
+      if (Number(form.elements.seated_capacity.value) < 1) { focusInvalid(form.elements.seated_capacity, 'Please enter maximum seated guest capacity.'); return false; }
     }
     if (index === 2) {
       if (form.elements.short_description.value.trim().split(/\s+/).filter(Boolean).length > 25) { focusInvalid(form.elements.short_description, 'Please keep your introduction to one sentence and no more than 25 words.'); return false; }
-      if (mainImage.files.length !== 1) { focusInvalid(mainImage, 'Please choose one main image for your profile.'); return false; }
-      if (photos.files.length < 3 || photos.files.length > 6) { focusInvalid(photos, 'Please choose 3–6 additional gallery images.'); return false; }
+      if (!form.elements.media_url.value && mainImage.files.length !== 1) { focusInvalid(mainImage, 'Please choose one main image for your profile.'); return false; }
+      if (!form.elements.media_url.value && (photos.files.length < 3 || photos.files.length > 6)) { focusInvalid(photos, 'Please choose 3–6 additional gallery images.'); return false; }
+      if (form.elements.media_url.value && imageFiles().length) { focusInvalid(form.elements.media_url, 'Please choose either a folder link or direct uploads.'); return false; }
       for (const file of imageFiles()) if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) { focusInvalid(photos, 'Please use JPEG, PNG or WebP images up to 20 MB each.'); return false; }
     }
     if (index === 3) {
@@ -89,9 +90,10 @@
   function summary() {
     const data = new FormData(form), list = document.getElementById('submissionSummary');
     list.replaceChildren();
-    const rows = [['Property', data.get('venue_name')], ['Destination', [data.get('city'), data.get('region'), data.get('country')].filter(Boolean).join(', ')], ['Experiences', data.getAll('experiences').join(' · ')], ['Private contact', data.get('contact_name') + ' · ' + data.get('email')], ['Main image', mainImage.files[0]?.name || ''], ['Gallery images', photos.files.length + ' selected'], ['Pricing', data.get('publish_pricing') ? 'May be included in the proposed feature for your approval' : 'Private / on enquiry']];
+    const rows = [['Property', data.get('venue_name')], ['Destination', [data.get('city'), data.get('region'), data.get('country')].filter(Boolean).join(', ')], ['Experiences', data.getAll('experiences').join(' · ')], ['Private contact', data.get('contact_name') + ' · ' + data.get('email')], ['Main image', data.get('media_url') ? 'To be selected from shared folder' : mainImage.files[0]?.name || ''], ['Media folder', data.get('media_url') || 'Direct uploads'], ['Gallery images', photos.files.length + ' selected'], ['Pricing', data.get('publish_pricing') ? 'May be included in the proposed feature for your approval' : 'Private / on enquiry']];
     for (const [label, value] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = label; dd.textContent = value; list.append(dt, dd); }
-    document.getElementById('featureHero').src = mainPreviewUrl;
+    document.getElementById('featureHero').hidden = !mainPreviewUrl;
+    if (mainPreviewUrl) document.getElementById('featureHero').src = mainPreviewUrl;
     document.getElementById('featureHero').alt = data.get('venue_name') + ' · main image';
     document.getElementById('featureName').textContent = data.get('venue_name');
     document.getElementById('featureLocation').textContent = [data.get('city'), data.get('country')].filter(Boolean).join(' · ');
@@ -150,7 +152,7 @@
     const data = new FormData(form), body = Object.fromEntries(data.entries());
     body.experiences = data.getAll('experiences'); delete body.main_image; delete body.gallery_images;
     body.eligible_categories = data.getAll('eligible_categories'); body.offer_code = offerCode; body.terms_version = commercialOffer.version;
-    body.image_layout = 'hero_and_gallery';
+    body.image_layout = body.media_url ? 'media_folder' : 'hero_and_gallery';
     const chosenImages = imageFiles();
     body.photo_names = chosenImages.map(file => file.name);
     for (const key of ['image_rights', 'editorial_consent', 'privacy_acknowledged', 'authorized_contact', 'publish_pricing', 'terms_acceptance']) body[key] = data.get(key) === 'on';
