@@ -70,6 +70,15 @@
 .inv-study-view small{font:500 9px/1.5 Inter,Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
 .inv-study-next{border:1px solid currentColor;background:transparent;color:inherit;padding:11px 15px;cursor:pointer;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:740px){.inv-hero-stage{height:clamp(230px,68vw,350px)}.inv-desktop-art .inv-art{width:55%;max-width:65px}.inv-hero-phone.front{top:34%}.inv-study-trigger{font-size:8px}}
+</style><style id="inv-full-bleed-fix">
+/* Cover the entire display using the exact original artwork panel, not a letterboxed picture. */
+.inv-device .inv-art.inv-phone-screen{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;transform:none!important;border-radius:inherit!important;container-type:size;overflow:hidden}
+.inv-device .inv-art.inv-phone-screen img{position:absolute!important;max-width:none!important;max-height:none!important;width:max(calc(1199 / var(--crop-w) * 100cqw),calc(1199 / 468 * 100cqh))!important;height:auto!important;left:50%!important;top:50%!important;transform:translate(calc(-100% * (var(--crop-x) + var(--crop-w) / 2) / 1199),-50.6097561%)!important;object-fit:unset!important}
+.inv-device .inv-remote.inv-phone-screen{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;border-radius:inherit!important}
+.inv-device .inv-remote.inv-phone-screen img{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;object-fit:cover!important;object-position:center}
+.inv-desktop-art{padding:0!important;display:block!important;overflow:hidden;min-height:0}
+.inv-desktop-art .inv-art{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;container-type:size;overflow:hidden}
+.inv-desktop-art .inv-art img{width:max(calc(1199 / var(--crop-w) * 100cqw),calc(1199 / 468 * 100cqh))!important;left:50%!important;top:50%!important;transform:translate(calc(-100% * (var(--crop-x) + var(--crop-w) / 2) / 1199),-50.6097561%)!important}
 </style></head><body class="la4 couture-edit"><header class="ce-header"><a class="ce-brand" href="index.html">LIA ARMONÍA</a><nav class="ce-nav" aria-label="Primary navigation"><a href="services.html">Services</a><a href="invitations.html" aria-current="page">Invitations</a><a href="about.html">About Us</a><a href="trends.html">The Edit</a><a href="venue-collection.html">Venues</a></nav><a class="ce-corner" href="inquiries.html">Inquiries ↗</a></header><main id="main">
 
 
