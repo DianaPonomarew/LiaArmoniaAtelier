@@ -1,20 +1,239 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>LIA ARMONÍA · Signature Invitation Demo</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9e2d7;color:#372b25;font-family:Georgia,serif}body.nocturne{background:#241c20;color:#efe4da;--paper:#36272d;--ink:#f0e5da;--line:#a48383;--accent:#a48383}body.ivory{--paper:#f7f3eb;--ink:#40372d;--line:#baad98;--accent:#a28e72}button,a,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.shell{max-width:760px;margin:auto;background:var(--paper);color:var(--ink);min-height:100svh;box-shadow:0 0 80px #0002}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font:10px/1.5 Arial,sans-serif;letter-spacing:.15em;border-bottom:1px solid var(--line)}.top a{text-decoration:underline;text-underline-offset:4px}.opening{min-height:calc(100svh - 50px);display:grid;place-items:center;padding:35px 22px;text-align:center;overflow:hidden}.opening-inner{width:min(440px,100%);animation:appear .9s ease both}.mark{font-size:11px;letter-spacing:.24em;text-transform:uppercase}.edition{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}.opening h1,.section h2{font-size:clamp(45px,10vw,83px);font-weight:400;line-height:.98;letter-spacing:-.055em;margin:20px 0}.opening h1 em,.section h2 em{font-weight:400}.art{position:relative;margin:25px auto 20px;width:min(210px,55vw);aspect-ratio:var(--cw)/468;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 28px #0002}.art img{position:absolute;max-width:none;width:calc(1199 / var(--cw) * 100%);height:auto;left:calc(-100% * var(--cx) / var(--cw));top:0;transform:translateY(-32.77439024%)}.cta{display:inline-block;background:none;border:1px solid var(--line);padding:14px 25px;font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;min-height:45px}.cta:hover{background:var(--ink);color:var(--paper)}.minor{font:10px/1.6 Arial,sans-serif;letter-spacing:.1em}.section{text-align:center;padding:65px 26px;border-bottom:1px solid var(--line)}.section>p{max-width:440px;margin:16px auto;font-size:17px;line-height:1.7}.section h2{font-size:clamp(38px,8vw,65px)}.monogram{font:italic 60px Georgia,serif;letter-spacing:-.1em}.program{max-width:420px;margin:30px auto;text-align:left;list-style:none;padding:0}.program li{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:17px 0;border-top:1px solid var(--line)}.program time{font:11px Arial,sans-serif;letter-spacing:.1em;padding-top:5px}.program strong{font-weight:400;font-size:22px}.program p{margin:5px 0;line-height:1.45}.swatches{display:flex;justify-content:center;gap:12px;margin:24px 0}.swatches span{width:32px;height:32px;border-radius:50%;border:1px solid var(--line)}.reply{max-width:420px;margin:20px auto;text-align:left;display:grid;gap:15px}.reply label{font:12px Arial,sans-serif;letter-spacing:.05em;display:grid;gap:7px}.reply input,.reply textarea,.reply select{border:1px solid var(--line);padding:12px;background:transparent;width:100%;border-radius:0}.reply select option{background:var(--paper);color:var(--ink)}.reply textarea{resize:vertical}.reply fieldset{border:1px solid var(--line);padding:15px;display:grid;gap:10px}.reply fieldset label{display:flex;align-items:center;gap:10px}.reply input[type=radio]{width:auto}.notice{font:11px/1.5 Arial,sans-serif;text-align:center}.footer{padding:25px;text-align:center;font:10px Arial,sans-serif;letter-spacing:.15em}.section[hidden],main[hidden],.opening[hidden]{display:none}.fade{animation:appear .65s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}@media(max-width:480px){.section{padding:48px 20px}.top{padding:12px 14px;font-size:9px}.opening h1{font-size:50px}}
-</style><style id="immersive-opening">
-body:has(.opening:not([hidden])) .shell{max-width:none;width:100%;box-shadow:none}
-body:has(.opening:not([hidden])) .top{position:absolute;z-index:5;top:0;left:0;right:0;color:white;border:0;padding:calc(18px + env(safe-area-inset-top)) 24px 18px;background:linear-gradient(#0007,transparent)}
-body:has(.opening:not([hidden])) .footer{display:none}
-.opening:not([hidden]){position:relative;isolation:isolate;width:100%;height:100svh;min-height:100svh;padding:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#554339;color:#fff}
-.opening-inner{position:static;width:100%;max-width:none;animation:none;padding:clamp(30px,6vh,70px) 20px calc(clamp(28px,6vh,70px) + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;text-shadow:0 1px 16px #0008}
-.opening .art{position:absolute;inset:0;margin:0;width:100%;height:100%;aspect-ratio:auto;border:0;box-shadow:none;container-type:size;z-index:-2;overflow:hidden}
-.opening .art img{position:absolute;max-width:none;width:max(calc(1199 / var(--cw) * 100cqw),calc(1199 / 468 * 100cqh));height:auto;left:50%;top:50%;transform:translate(calc(-100% * (var(--cx) + var(--cw) / 2) / 1199),-50.6097561%)}
-.opening:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0002 0%,transparent 28%,#0001 48%,#000a 76%,#000c 100%)}
-.opening .edition,.opening .mark,.opening .minor{margin:0;color:#fff}
-.opening h1{font-size:clamp(46px,8vw,96px);margin:3px 0 10px;line-height:.99}
-.opening .cta{color:white;border-color:#fff;background:#0003;backdrop-filter:blur(7px);padding:15px 26px}
-.opening .cta:hover{background:white;color:#372b25}
-.opening .minor{font-size:8px;letter-spacing:.13em;opacity:.9}
-@media(max-width:480px){body:has(.opening:not([hidden])) .top{padding:calc(13px + env(safe-area-inset-top)) 14px 13px}.opening-inner{padding-bottom:calc(36px + env(safe-area-inset-bottom))}.opening h1{font-size:clamp(43px,10vw,60px)}}
-</style></head><body class="ivory"><div class="shell"><header class="top"><a href="invitations.html#invitation-collection">← Collection</a><span>LIA ARMONÍA</span><span>DEMO</span></header><section class="opening" id="opening"><div class="opening-inner"><p class="edition" data-bind="edition"></p><div class="art" id="art"><img src="assets/invitation-editions-reference.png" alt="Signature edition design reference"></div><p class="mark">A private invitation</p><h1><span data-bind="first"></span> <em>&amp;</em> <span data-bind="second"></span></h1><button class="cta" id="open">Open your invitation</button><p class="minor">FICTIONAL PORTFOLIO DEMONSTRATION</p></div></section><main id="site" hidden><section class="section"><p class="mark">Together with their families</p><div class="monogram" data-bind="initials"></div><h2><span data-bind="first"></span> <em>&amp;</em> <span data-bind="second"></span></h2><p>Invite you to share in the joy of their wedding celebration.</p><p class="mark">SATURDAY · 18 SEPTEMBER 2027</p><a class="cta" href="#weekend">Discover the celebration ↓</a></section><section class="section" id="weekend"><p class="mark">01 · The wedding weekend</p><h2>A celebration <em>to remember.</em></h2><p data-bind="description"></p><ol class="program"><li><time>16:30</time><div><strong>Arrival</strong><p>A welcome toast and time to meet.</p></div></li><li><time>17:00</time><div><strong>The ceremony</strong><p>Join us as we exchange our vows.</p></div></li><li><time>18:00</time><div><strong>Aperitif</strong><p>Drinks, conversation and celebration.</p></div></li><li><time>19:30</time><div><strong>Dinner & dancing</strong><p>An evening together.</p></div></li></ol><p class="notice">Illustrative schedule, not a real event.</p></section><section class="section"><p class="mark">02 · The details</p><h2>Come as <em>you are.</em></h2><p data-bind="dress"></p><div class="swatches" id="swatches" aria-label="Example wedding colour palette"></div><p class="notice">Suggested visual styling for this design study.</p></section><section class="section" id="rsvp"><p class="mark">03 · Kindly respond</p><h2>Will you <em>join us?</em></h2><form class="reply" id="reply"><label>Your name<input name="name" required maxlength="100" autocomplete="off" placeholder="Full name"></label><fieldset><legend>Attendance</legend><label><input type="radio" name="attending" value="yes" required> Accept with pleasure</label><label><input type="radio" name="attending" value="no"> Decline with regret</label></fieldset><label>Dietary preferences (optional)<textarea name="diet" rows="2" maxlength="200"></textarea></label><button class="cta" type="submit">Preview my reply</button><p class="notice" id="reply-status" role="status">Demo only. No response is sent or stored.</p></form></section><section class="section"><p class="mark">With love</p><h2 data-bind="couple"></h2><button class="cta" id="replay">Replay the opening</button><p><a class="cta" id="commission" href="invitations.html#invitation-request">Make it yours →</a></p></section></main><footer class="footer">LIA ARMONÍA · FICTIONAL PORTFOLIO DEMO</footer></div><script>
-(()=>{const examples={ivory:{edition:"The Ivory Edition",first:"Clara",second:"Julian",cw:275,cx:315,description:"An elegant gathering, inspired by quiet couture and timeless details.",dress:"Elegant formal · soft neutrals and refined textures.",colors:["#e8ddcc","#c3b29c","#a89a88","#5c5146"]},nocturne:{edition:"The Nocturne Edition",first:"Isabel",second:"Theodore",cw:278,cx:605,description:"An intimate, candlelit evening with a touch of old-world romance.",dress:"Evening formal · deep tones and classic silhouettes.",colors:["#37262d","#6a384b","#9f8c85","#d9c9b8"]}};const key=new URLSearchParams(location.search).get("edition")==="nocturne"?"nocturne":"ivory";const d=examples[key];d.initials=d.first[0]+" / "+d.second[0];d.couple=d.first+" & "+d.second;document.body.className=key;document.title=d.edition+" · "+d.couple+" | LIA ARMONÍA";document.querySelectorAll("[data-bind]").forEach(el=>el.textContent=d[el.dataset.bind]);const art=document.getElementById("art");art.style.setProperty("--cw",d.cw);art.style.setProperty("--cx",d.cx);d.colors.forEach(c=>{const el=document.createElement("span");el.style.backgroundColor=c;el.setAttribute("aria-hidden","true");document.getElementById("swatches").append(el)});const opening=document.getElementById("opening"),site=document.getElementById("site");document.getElementById("open").addEventListener("click",()=>{opening.hidden=true;site.hidden=false;site.classList.add("fade");window.scrollTo(0,0)});document.getElementById("replay").addEventListener("click",()=>{site.hidden=true;opening.hidden=false;window.scrollTo(0,0)});document.getElementById("reply").addEventListener("submit",e=>{e.preventDefault();document.getElementById("reply-status").textContent="Your sample reply is complete. No response was sent or stored.";e.currentTarget.reset()});document.getElementById("commission").href="invitations.html?edition="+encodeURIComponent(d.edition)+"#invitation-request"})()
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Explore a fictional LIA ARMONÍA wedding website, from the invitation to your sample RSVP."
+    />
+    <link rel="icon" href="assets/favicon.png" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>LIA ARMONÍA · Signature Invitation Demo</title>
+    <link rel="stylesheet" href="invitation-collection/demo-chrome.css" />
+    <link rel="stylesheet" href="invitation-collection/local-demo.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="demo-chrome">
+        <a href="invitations.html#invitation-collection">← Collection</a>
+        <span>Fictional portfolio demo</span>
+      </header>
+      <section class="opening" id="opening">
+        <div class="opening-inner">
+          <p class="edition" data-bind="edition"></p>
+          <div class="art" id="art" aria-hidden="true">
+            <div class="demo-stationery">
+              <span>THE WEDDING OF</span>
+              <div class="demo-initials" data-bind="initials"></div>
+              <span>18 SEPTEMBER 2027</span>
+              <div class="demo-seal" data-bind="seal"></div>
+            </div>
+          </div>
+          <h1>
+            <span data-bind="first"></span> <em>&amp;</em>
+            <span data-bind="second"></span>
+          </h1>
+          <button class="cta" id="open" type="button">
+            Open your invitation
+          </button>
+        </div>
+      </section>
+      <main id="site" hidden inert>
+        <nav class="demo-nav" aria-label="Wedding website navigation">
+          <a href="#story" class="demo-extra">Our story</a
+          ><a href="#weekend" data-bind="program"></a
+          ><a href="#travel" class="demo-extra">Travel &amp; FAQ</a
+          ><a href="#rsvp">RSVP</a>
+        </nav>
+        <section class="section invitation-welcome">
+          <p class="mark">Together with their families</p>
+          <div class="monogram" data-bind="initials"></div>
+          <h2 id="invitation-heading" tabindex="-1">
+            <span data-bind="first"></span> <em>&amp;</em>
+            <span data-bind="second"></span>
+          </h2>
+          <p>Invite you to share in the joy of their wedding celebration.</p>
+          <p class="mark">
+            <time datetime="2027-09-18">Saturday · 18 September 2027</time>
+          </p>
+          <p data-bind="setting"></p>
+          <a class="cta" href="#weekend">Discover the celebration ↓</a>
+        </section>
+        <section class="section demo-extra" id="story">
+          <p class="mark">Our story</p>
+          <h2>Every moment <em>led to this.</em></h2>
+          <p>
+            From a chance meeting over coffee to a thousand little adventures,
+            we cannot wait to share the next chapter with our favourite people.
+          </p>
+        </section>
+        <section class="section" id="weekend">
+          <p class="mark" data-bind="program"></p>
+          <h2>A celebration <em>to remember.</em></h2>
+          <p data-bind="description"></p>
+          <ol class="program">
+            <li>
+              <time>16:30</time>
+              <div>
+                <strong>Arrival</strong>
+                <p>A welcome toast and time to meet.</p>
+              </div>
+            </li>
+            <li>
+              <time>17:00</time>
+              <div>
+                <strong>The ceremony</strong>
+                <p>Join us as we exchange our vows.</p>
+              </div>
+            </li>
+            <li>
+              <time>18:00</time>
+              <div>
+                <strong>Aperitif</strong>
+                <p>Drinks, conversation and celebration.</p>
+              </div>
+            </li>
+            <li>
+              <time>19:30</time>
+              <div>
+                <strong>Dinner & dancing</strong>
+                <p>An evening together.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="demo-extra demo-weekend">
+            <article>
+              <p class="mark">Friday · 17 September</p>
+              <h3>Welcome evening</h3>
+              <p>18:00 · A welcome aperitif in the courtyard.</p>
+            </article>
+            <article>
+              <p class="mark">Sunday · 19 September</p>
+              <h3>Farewell brunch</h3>
+              <p>11:00 · Brunch under the olive trees.</p>
+            </article>
+          </div>
+        </section>
+        <section class="section">
+          <p class="mark">02 · The details</p>
+          <h2>Come as <em>you are.</em></h2>
+          <p data-bind="dress"></p>
+          <div
+            class="swatches"
+            id="swatches"
+            aria-hidden="true"
+          ></div>
+        </section>
+        <section class="section demo-extra" id="travel">
+          <p class="mark">Guest essentials</p>
+          <h2>Make yourself <em>at home.</em></h2>
+          <details>
+            <summary>Where should we stay?</summary>
+            <p>
+              For the sample weekend, choose a stay in Pienza or San Quirico
+              d’Orcia. Both towns are within a short drive of the estate.
+            </p>
+          </details>
+          <details>
+            <summary>How do we get there?</summary>
+            <p>
+              The sample wedding shuttle departs Piazza Dante in Pienza at 16:00
+              and returns after dinner and at midnight.
+            </p>
+          </details>
+          <details>
+            <summary>What should we wear?</summary>
+            <p>Elegant formal attire in soft, natural tones.</p>
+          </details>
+          <details>
+            <summary>Can I bring a guest?</summary>
+            <p>
+              Please reply for the guests named in your invitation. Contact the
+              hosts if your plans change.
+            </p>
+          </details>
+        </section>
+        <section class="section" id="rsvp">
+          <p class="mark">03 · Kindly respond</p>
+          <h2>Will you <em>join us?</em></h2>
+          <form class="reply" id="reply" aria-describedby="reply-privacy">
+            <label
+              >Your name<input
+                name="name"
+                required
+                maxlength="100"
+                autocomplete="off"
+                placeholder="Alex Morgan"
+            /></label>
+            <fieldset>
+              <legend>Attendance</legend>
+              <label
+                ><input type="radio" name="attending" value="yes" required />
+                Accept with pleasure</label
+              ><label
+                ><input type="radio" name="attending" value="no" /> Decline with
+                regret</label
+              >
+            </fieldset>
+            <fieldset class="demo-extra" id="additional-events">
+              <legend>Which additional events will you attend?</legend>
+              <label
+                ><input
+                  type="checkbox"
+                  name="welcome"
+                  value="yes"
+                  style="width: auto"
+                />
+                Welcome evening</label
+              ><label
+                ><input
+                  type="checkbox"
+                  name="brunch"
+                  value="yes"
+                  style="width: auto"
+                />
+                Farewell brunch</label
+              >
+            </fieldset>
+            <label
+              >Dietary preferences (optional)<textarea
+                name="diet"
+                rows="2"
+                maxlength="200"
+              ></textarea></label
+            ><button class="cta" type="submit">Preview my reply</button>
+            <p class="notice" id="reply-status" role="status"></p>
+            <p class="notice" id="reply-privacy">
+              Use a fictional name. Your reply stays on this screen.
+            </p>
+          </form>
+        </section>
+        <section class="section">
+          <p class="mark">With love</p>
+          <h2 data-bind="couple"></h2>
+          <button class="cta" id="replay" type="button">
+            Replay the opening
+          </button>
+          <p>
+            <a
+              class="cta"
+              id="commission"
+              href="invitations.html#invitation-request"
+              >Personalise this design →</a
+            >
+          </p>
+        </section>
+      </main>
+      <footer class="footer">LIA ARMONÍA</footer>
+    </div>
+    <script src="invitation-collection/local-demo.js" defer></script>
+  </body>
+</html>

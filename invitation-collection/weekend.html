@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>
+      The Glass Edition · Alessia &amp; Luca at Lake Como | LIA ARMONÍA
+    </title>
+    <meta
+      name="description"
+      content="Explore The Glass Edition, a fictional wedding invitation by LIA ARMONÍA."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <link rel="stylesheet" href="invitation-type.css" />
+    <link rel="stylesheet" href="glass.css" />
+    <script type="module" src="glass.js"></script>
+    <link rel="stylesheet" href="demo-chrome.css" />
+  <link rel="icon" href="../assets/favicon.png">
+</head>
+  <body class="portfolio-demo weekend">
+    <header class="demo-chrome">
+      <a href="../invitations.html#invitation-collection">← Collection</a>
+      <span>Fictional portfolio demo</span>
+    </header>
+
+    <div
+      class="screen"
+      id="intro"
+      data-phase="opening"
+      aria-label="Cinematic invitation opening"
+    >
+      <div class="portrait">
+        <video
+          id="opening"
+          muted
+          playsinline
+          preload="metadata"
+          poster="assets/como/opening.jpg"
+          src="assets/como/opening.mp4"
+          aria-label="Alessia and Luca wedding invitation at Lake Como"
+        ></video
+        ><video
+          id="film"
+          muted
+          playsinline
+          preload="metadata"
+          poster="assets/como/couple.jpg"
+          src="assets/como/couple.mp4"
+          aria-label="Cinematic film of Alessia and Luca"
+          hidden
+        ></video>
+      </div>
+      <div class="intro-bottom">
+        <button class="primary" id="enter" type="button">
+          Open your invitation
+        </button>
+      </div>
+    </div>
+    <div id="website" class="site" hidden inert>
+      <div class="topline">
+        <button id="replay" type="button">
+          ↶
+          <span data-en="Replay opening" data-it="Rivedi il film"
+            >Replay opening</span
+          ></button
+        ><span class="label">LIA ARMONÍA</span>
+        <div class="lang">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button
+          ><button type="button" data-lang="it" aria-pressed="false">IT</button>
+        </div>
+      </div>
+      <header class="nav">
+        <span class="mark" aria-hidden="true">A <i>&amp;</i> L</span>
+        <nav class="navlinks" aria-label="Invitation chapters">
+          <button
+            data-tab="home"
+            aria-current="page"
+            data-en="Welcome"
+            data-it="Benvenuti"
+          >
+            Welcome</button
+          ><button data-tab="events" data-en="Wedding" data-it="Matrimonio">
+            Wedding</button
+          ><button data-tab="details" data-en="Details" data-it="Dettagli">
+            Details</button
+          ><button data-tab="rsvp">RSVP</button>
+        </nav>
+      </header>
+      <main>
+        <section class="page" id="page-home">
+          <div class="home">
+            <div class="home-copy">
+              <p class="guest-dedication" id="guest-dedication">
+                A personal invitation
+              </p>
+              <p
+                class="kicker"
+                data-en="Together with our families"
+                data-it="Insieme alle nostre famiglie"
+              >
+                Together with our families
+              </p>
+              <h1 tabindex="-1">Alessia <i>&amp;</i> Luca</h1>
+              <p class="date" data-en="21 August 2027" data-it="21 agosto 2027">
+                21 August 2027
+              </p>
+              <p
+                class="home-location"
+                data-en="Lake Como, Italy"
+                data-it="Lago di Como, Italia"
+              >
+                Lake Como, Italy
+              </p>
+              <p
+                data-en="With full hearts, we invite you to celebrate our wedding in a place that feels like a dream. A weekend of love, laughter and beautiful memories on the shores of Lake Como."
+                data-it="Con il cuore pieno di gioia, vi invitiamo a celebrare il nostro matrimonio in un luogo da sogno. Un weekend di amore, risate e ricordi sul Lago di Como."
+              >
+                With full hearts, we invite you to celebrate our wedding in a
+                place that feels like a dream. A weekend of love, laughter and
+                beautiful memories on the shores of Lake Como.
+              </p>
+              <button
+                class="action"
+                data-go="events"
+                data-en="Discover our weekend"
+                data-it="Scopri il weekend"
+              >
+                Discover our weekend
+              </button>
+            </div>
+            <figure class="home-photo">
+              <img
+                src="assets/como/couple.jpg"
+                alt="Alessia and Luca in a mountain meadow"
+                width="540"
+                height="960"
+              />
+            </figure>
+          </div>
+        </section>
+        <section class="page" id="page-events" hidden>
+          <div class="chapter">
+            <div class="chapter-head">
+              <p class="kicker">
+                <span data-en="Our wedding weekend" data-it="Il nostro weekend"
+                  >Our wedding weekend</span
+                >
+              </p>
+              <h2
+                tabindex="-1"
+                data-en="La dolce vita."
+                data-it="La dolce vita."
+              >
+                La dolce vita.
+              </h2>
+              <p
+                data-en="Three moments. One unforgettable celebration."
+                data-it="Tre momenti. Un'unica festa indimenticabile."
+              >
+                Three moments. One unforgettable celebration.
+              </p>
+            </div>
+            <div class="events">
+              <article class="event">
+                <p
+                  class="label"
+                  data-en="Friday · 20 August"
+                  data-it="Venerdì · 20 agosto"
+                >
+                  Friday · 20 August
+                </p>
+                <h3
+                  data-en="Welcome aperitivo"
+                  data-it="Aperitivo di benvenuto"
+                >
+                  Welcome aperitivo
+                </h3>
+                <p>19:00</p>
+                <p
+                  data-en="An intimate toast by the lake."
+                  data-it="Un brindisi intimo sul lago."
+                >
+                  An intimate toast by the lake.
+                </p>
+                <p class="event-dress">Summer cocktail attire</p>
+              </article>
+              <article class="event">
+                <p
+                  class="label"
+                  data-en="Saturday · 21 August"
+                  data-it="Sabato · 21 agosto"
+                >
+                  Saturday · 21 August
+                </p>
+                <h3 data-en="The wedding" data-it="Il matrimonio">
+                  The wedding
+                </h3>
+                <p>17:00</p>
+                <p
+                  data-en="Ceremony, dinner and dancing."
+                  data-it="Cerimonia, cena e balli."
+                >
+                  Ceremony, dinner and dancing.
+                </p>
+                <p class="event-dress">Black tie</p>
+              </article>
+              <article class="event">
+                <p
+                  class="label"
+                  data-en="Sunday · 22 August"
+                  data-it="Domenica · 22 agosto"
+                >
+                  Sunday · 22 August
+                </p>
+                <h3 data-en="One last toast" data-it="Un ultimo brindisi">
+                  One last toast
+                </h3>
+                <p>11:00</p>
+                <p data-en="A farewell brunch." data-it="Un brunch di saluto.">
+                  A farewell brunch.
+                </p>
+                <p class="event-dress">Relaxed resort wear</p>
+              </article>
+            </div>
+            <p
+              class="chapter-note"
+              data-en="A fictional celebration, created to explore the design."
+              data-it="Una celebrazione immaginaria per esplorare il design."
+            >
+              A fictional celebration, created to explore the design.
+            </p>
+            <div class="chapter-bottom">
+              <button
+                class="action"
+                data-go="details"
+                data-en="Guest details"
+                data-it="Dettagli per gli ospiti"
+              >
+                Guest details
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="page-details" hidden>
+          <div class="chapter">
+            <div class="chapter-head">
+              <p class="kicker">
+                <span data-en="The guest edit" data-it="Per gli ospiti"
+                  >The guest edit</span
+                >
+              </p>
+              <h2
+                tabindex="-1"
+                data-en="Considered details."
+                data-it="I piccoli dettagli."
+              >
+                Considered details.
+              </h2>
+              <p
+                data-en="Everything you need for a beautifully effortless weekend."
+                data-it="Tutto ciò che serve per un weekend senza pensieri."
+              >
+                Everything you need for a beautifully effortless weekend.
+              </p>
+            </div>
+            <div class="detailgrid">
+              <details class="glass-dress" open>
+                <summary data-en="Dress code" data-it="Dress code">
+                  Dress code
+                </summary>
+                <p
+                  data-en="Black tie. Timeless evening attire in refined tones."
+                  data-it="Black tie. Abiti da sera senza tempo in tonalità raffinate."
+                >
+                  Black tie. Timeless evening attire in refined tones.
+                </p>
+                <ul class="dress-palette">
+                  <li>
+                    <span class="dress-swatch noir" aria-hidden="true"></span
+                    ><span data-en="Black" data-it="Nero">Black</span>
+                  </li>
+                  <li>
+                    <span
+                      class="dress-swatch midnight"
+                      aria-hidden="true"
+                    ></span
+                    ><span data-en="Midnight blue" data-it="Blu notte"
+                      >Midnight blue</span
+                    >
+                  </li>
+                  <li>
+                    <span
+                      class="dress-swatch bordeaux"
+                      aria-hidden="true"
+                    ></span
+                    ><span data-en="Burgundy" data-it="Borgogna">Burgundy</span>
+                  </li>
+                  <li>
+                    <span
+                      class="dress-swatch champagne"
+                      aria-hidden="true"
+                    ></span
+                    ><span data-en="Champagne" data-it="Champagne"
+                      >Champagne</span
+                    >
+                  </li>
+                </ul>
+                <small
+                  data-en="Suggested palette · Champagne for accents"
+                  data-it="Palette consigliata · Champagne per gli accessori"
+                  >Suggested palette · Champagne for accents</small
+                >
+              </details>
+              <details>
+                <summary data-en="Travel & arrival" data-it="Viaggio e arrivo">
+                  Travel &amp; arrival
+                </summary>
+                <p
+                  data-en="Lake Como, Italy. Venue directions and transport information would be shared here in a live invitation."
+                  data-it="Lago di Como, Italia. Le indicazioni e i trasporti saranno disponibili nell'invito definitivo."
+                >
+                  Lake Como, Italy. Venue directions and transport information
+                  would be shared here in a live invitation.
+                </p>
+              </details>
+              <details>
+                <summary data-en="Where to stay" data-it="Dove soggiornare">
+                  Where to stay
+                </summary>
+                <p
+                  data-en="For this sample weekend, stay in Varenna or Bellagio. Allow extra time for the ferry between towns."
+                  data-it="Per questo fine settimana dimostrativo, soggiornate a Varenna o a Bellagio. Calcolate più tempo per il traghetto."
+                >
+                  For this sample weekend, stay in Varenna or Bellagio. Allow
+                  extra time for the ferry between towns.
+                </p>
+              </details>
+              <details>
+                <summary data-en="A note from us" data-it="Un messaggio da noi">
+                  A note from us
+                </summary>
+                <p
+                  data-en="Your presence is our greatest gift. We cannot wait to celebrate with you."
+                  data-it="La vostra presenza è il regalo più grande. Non vediamo l'ora di festeggiare con voi."
+                >
+                  Your presence is our greatest gift. We cannot wait to
+                  celebrate with you.
+                </p>
+              </details>
+            </div>
+            <div class="chapter-bottom">
+              <button
+                class="action"
+                data-go="rsvp"
+                data-en="Kindly reply"
+                data-it="Conferma la presenza"
+              >
+                Kindly reply
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="page-rsvp" hidden>
+          <div class="chapter">
+            <div class="chapter-head">
+              <p class="kicker">RSVP</p>
+              <h2
+                tabindex="-1"
+                data-en="Kindly reply."
+                data-it="Conferma la presenza."
+              >
+                Kindly reply.
+              </h2>
+              <p
+                data-en="We would love to celebrate with you."
+                data-it="Ci piacerebbe festeggiare con voi."
+              >
+                We would love to celebrate with you.
+              </p>
+            </div>
+            <form class="rsvpbox" id="reply-form">
+              <p
+                class="label"
+                data-en="Fictional demo · Your reply stays on this screen"
+                data-it="Demo di fantasia · La risposta rimane su questa pagina"
+              >
+                Fictional demo · Your reply stays on this screen
+              </p>
+              <p class="reply-guests" id="reply-guests"></p>
+              <div class="rsvp-fields">
+                <label
+                  ><span
+                    data-en="Welcome aperitivo · Friday"
+                    data-it="Aperitivo di benvenuto · Venerdì"
+                    >Welcome aperitivo · Friday</span
+                  ><select name="welcome" required>
+                    <option value="">Please choose</option>
+                    <option value="yes">Joyfully accepts</option>
+                    <option value="no">Regretfully declines</option>
+                  </select></label
+                ><label
+                  ><span
+                    data-en="The wedding · Saturday"
+                    data-it="Il matrimonio · Sabato"
+                    >The wedding · Saturday</span
+                  ><select name="wedding" required>
+                    <option value="">Please choose</option>
+                    <option value="yes">Joyfully accepts</option>
+                    <option value="no">Regretfully declines</option>
+                  </select></label
+                ><label
+                  ><span
+                    data-en="Farewell brunch · Sunday"
+                    data-it="Brunch di saluto · Domenica"
+                    >Farewell brunch · Sunday</span
+                  ><select name="brunch" required>
+                    <option value="">Please choose</option>
+                    <option value="yes">Joyfully accepts</option>
+                    <option value="no">Regretfully declines</option>
+                  </select></label
+                ><label
+                  ><span
+                    data-en="Dietary preference"
+                    data-it="Preferenze alimentari"
+                    >Dietary preference</span
+                  ><select name="diet">
+                    <option value="none">No preference</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="gluten-free">Gluten-free</option>
+                  </select></label
+                ><button
+                  class="action"
+                  type="submit"
+                  data-en="Preview my reply"
+                  data-it="Anteprima della risposta"
+                >
+                  Preview my reply
+                </button>
+              </div>
+              <div id="reply-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <span>LIA ARMONÍA · Fictional demo</span
+        ><a id="vintage-edition-link" href="vintage-romance.html"
+          >Vintage Romance</a
+        >
+      </footer>
+    </div>
+  </body>
+</html>
