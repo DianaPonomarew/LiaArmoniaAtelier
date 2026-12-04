@@ -6,4 +6,4 @@ Disallow: /inquiry-received.html
 Disallow: /private-inquiry-received.html
 Disallow: /collaboration-received.html
 
-Sitemap: https://liaarmonia.com/sitemap.xml
+Sitemap: https://www.liaarmonia.com/sitemap.xml

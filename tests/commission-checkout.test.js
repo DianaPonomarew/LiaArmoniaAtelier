@@ -31,13 +31,13 @@ test('collection checkout enforces the advertised amount and retains fulfillment
   assert.match(p.get('success_url'), /cinematic-save-the-date-thank-you\.html\?session_id=/);
 });
 
-test('wedding planning checkout enforces $149 and retains the active 30-minute calendar', async t => {
+test('wedding planning checkout enforces $129 and retains the active 30-minute calendar', async t => {
   mockCheckout(t);
   const res = response();
   await handler(request({ product: 'wedding_planning_consultation', name: 'Alex', email: 'review@example.com', accepted: true, unit_amount: 1 }), res);
   assert.equal(res.statusCode, 200);
   const p = mockCheckout.params;
-  assert.equal(p.get('line_items[0][price_data][unit_amount]'), '14900');
+  assert.equal(p.get('line_items[0][price_data][unit_amount]'), '12900');
   assert.equal(p.get('metadata[product]'), 'wedding_planning_consultation');
   assert.equal(p.get('success_url'), 'https://calendly.com/atelier-liaarmonia/lia-armonia-destination-wedding-consultation');
   assert.match(p.get('cancel_url'), /\/consultation\.html$/);

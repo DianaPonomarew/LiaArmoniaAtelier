@@ -215,5 +215,9 @@ body.la4.couture-edit .ce-about-photo figcaption{
 }
 @media(max-width:385px){
  body.la4.couture-edit .ce-about-photo img{min-height:345px}
- .ce-soon-title{font-size:61px}
+ .ce-soon-title{font-size:clamp(43px,13.5vw,61px)}
+}
+
+@media (max-width: 360px) {
+ body.la4.couture-edit .ce-intro h1.ce-display { font-size: clamp(38px, 11.8vw, 42px); }
 }

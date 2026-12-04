@@ -1,0 +1,106 @@
+:root {
+  --demo-bar-height: calc(48px + env(safe-area-inset-top));
+  --demo-paper: #f4ede3;
+  --demo-ink: #30251f;
+}
+
+.demo-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--demo-bar-height);
+  padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0
+    max(14px, env(safe-area-inset-left));
+  gap: 12px;
+  border-bottom: 1px solid #d9cbbc;
+  color: var(--demo-ink);
+  background: var(--demo-paper);
+  font:
+    500 12px/1.25 system-ui,
+    sans-serif;
+}
+
+.demo-chrome a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.demo-chrome a:hover {
+  text-decoration: underline;
+}
+.demo-chrome span {
+  text-align: end;
+}
+
+.portfolio-demo :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.portfolio-demo :target {
+  scroll-margin-top: calc(var(--demo-bar-height) + 16px);
+}
+.portfolio-demo [hidden] {
+  display: none !important;
+}
+.weekend #intro,
+.vintage-romance #vintage-intro {
+  top: var(--demo-bar-height);
+}
+
+.heritage .app {
+  height: calc(100svh - var(--demo-bar-height));
+}
+.palm-beach .opening {
+  min-height: calc(100svh - var(--demo-bar-height));
+  height: auto;
+}
+.palm-beach .opening.video-playing video {
+  object-fit: contain;
+}
+.palm-beach #recipient {
+  margin-top: 0.5rem;
+}
+.palm-beach .opening.video-playing .opening-copy {
+  display: none;
+}
+
+.vintage-demo-nav {
+  display: flex;
+  gap: 0.4rem 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 1rem auto 2rem;
+  text-align: center;
+}
+.vintage-demo-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.heritage .letter-art {
+  max-height: 62svh;
+  object-fit: cover;
+}
+@media (max-width: 720px) {
+  .heritage .letter-art {
+    max-height: 37svh;
+  }
+}
