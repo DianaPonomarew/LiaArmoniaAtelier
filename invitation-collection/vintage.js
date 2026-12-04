@@ -37,7 +37,7 @@
     invitation.hidden = invitation.inert = true;
     invitation.classList.remove("vintage-revealed");
     intro.hidden = intro.inert = false;
-    if (film.readyState > 0) film.currentTime = 0;
+    if (film.currentTime > 0) film.load();
     playFilm();
   }
 

@@ -313,3 +313,13 @@
 .inv-edition:has(.inv-demo-link:hover) .inv-card-stage .inv-device {
   transform: translateY(-3px);
 }
+
+.inv-consultation .inv-button.inv-inquiry-toggle {
+  padding: 10px 15px;
+  color: var(--inv-paper);
+  background: var(--inv-ink);
+  text-decoration: none;
+}
+.inv-consultation .inv-button.inv-inquiry-toggle:hover {
+  background: var(--inv-accent);
+}

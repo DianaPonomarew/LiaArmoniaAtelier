@@ -110,7 +110,7 @@ function showFilm(name) {
   film.hidden = name !== "film";
   intro.dataset.phase = name;
   const video = activeVideo();
-  if (video.readyState > 0) video.currentTime = 0;
+  if (video.currentTime > 0) video.load();
   playFilm();
 }
 

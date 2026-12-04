@@ -37,7 +37,7 @@ function startFilm(replay = false) {
   }
   go("film", false);
   playFilm.hidden = true;
-  if (video.readyState > 0) video.currentTime = 0;
+  if (video.currentTime > 0) video.load();
   video.play().catch(() => {
     if (!filmView.classList.contains("active")) return;
     if (video.error) go("invitation");

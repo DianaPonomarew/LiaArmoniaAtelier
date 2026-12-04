@@ -5,6 +5,7 @@ import { chromium, webkit, firefox } from "playwright";
 
 // Start a static server (python -m http.server 4173) or supply the preview origin.
 const base = process.env.ATELIER_URL || "http://127.0.0.1:4173";
+const previewAccess = process.env.ATELIER_PREVIEW_ACCESS;
 const evidence = process.env.ATELIER_SCREENSHOTS;
 const viewports = [
   [320, 568],
@@ -137,6 +138,18 @@ async function verifyDemo(browser, engine, demo, width, height, cinematic) {
     reducedMotion: cinematic ? "no-preference" : "reduce",
     ignoreHTTPSErrors: process.env.ATELIER_TEST_PROXY === "1",
   });
+  if (previewAccess) {
+    await context.route(
+      (url) => url.origin === new URL(base).origin,
+      (route) =>
+        route.continue({
+          headers: {
+            ...route.request().headers(),
+            "x-vercel-protection-bypass": previewAccess,
+          },
+        }),
+    );
+  }
   const page = await context.newPage();
   page.setDefaultTimeout(6500);
   const errors = [];
@@ -312,7 +325,9 @@ for (const engine of (process.env.ATELIER_ENGINES || "chromium,webkit").split(
             [390, 844],
             [1440, 900],
           ];
-    for (const [width, height] of sizes) {
+    for (const [width, height] of process.env.ATELIER_CINEMATIC_ONLY
+      ? []
+      : sizes) {
       for (const demo of demos) {
         try {
           await verifyDemo(browser, engine, demo, width, height, false);

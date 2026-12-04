@@ -39,7 +39,7 @@ test('wedding planning checkout enforces $129 and retains the active 30-minute c
   const p = mockCheckout.params;
   assert.equal(p.get('line_items[0][price_data][unit_amount]'), '12900');
   assert.equal(p.get('metadata[product]'), 'wedding_planning_consultation');
-  assert.equal(p.get('success_url'), 'https://calendly.com/atelier-liaarmonia/lia-armonia-destination-wedding-consultation');
+  assert.equal(p.get('success_url'), 'https://calendly.com/atelier-liaarmonia/private-design-consultation');
   assert.match(p.get('cancel_url'), /\/consultation\.html$/);
 });
 

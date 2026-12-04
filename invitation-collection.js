@@ -22,6 +22,8 @@ function showInquiry(show = true) {
   toggle.setAttribute("aria-expanded", String(show));
 }
 
+let editionDraft = "";
+
 function selectEdition(edition) {
   const message = form.elements.message;
   form.elements.invitationFormat.value = "Signature Website";

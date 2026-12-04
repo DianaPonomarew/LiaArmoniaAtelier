@@ -29,7 +29,7 @@
       return;
     }
     open.disabled = true;
-    if (video.readyState > 0) video.currentTime = 0;
+    if (video.currentTime > 0) video.load();
     video.hidden = false;
     gate.classList.add("video-playing");
     video.play().catch(() => {
