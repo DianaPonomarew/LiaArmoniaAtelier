@@ -39,7 +39,7 @@ button { cursor: pointer; }
   padding-inline: 22px;
   padding-inline-start: max(22px, env(safe-area-inset-left));
   padding-inline-end: max(22px, env(safe-area-inset-right));
-  background: radial-gradient(ellipse at 50% 28%, #65574a, #2b2119);
+  background: var(--espresso);
 }
 
 .vintage-intro video {
@@ -49,9 +49,6 @@ button { cursor: pointer; }
   height: min(100%, 620px);
   aspect-ratio: 9 / 16;
   object-fit: contain;
-  outline: 1px solid #ba9d797f;
-  outline-offset: 4px;
-  box-shadow: 0 26px 62px #18120ca8;
 }
 
 .vintage-intro .vintage-button {
