@@ -83,6 +83,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: #f4ebdc;
+  text-underline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
