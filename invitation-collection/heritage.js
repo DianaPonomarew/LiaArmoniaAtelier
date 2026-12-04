@@ -43,18 +43,12 @@ function startFilm(replay = false) {
     if (video.error) go("invitation");
     else {
       playFilm.hidden = false;
-      playFilm.textContent = "Play opening film";
       playFilm.focus({ preventScroll: true });
     }
   });
 }
 
-function openInvitation() {
-  startFilm();
-}
-
-playFilm.addEventListener("click", openInvitation);
-$("#openSeal").addEventListener("click", openInvitation);
+playFilm.addEventListener("click", () => startFilm(true));
 $("#replayFilm").addEventListener("click", () => {
   startFilm(true);
 });
@@ -110,7 +104,6 @@ detailsToggle.addEventListener("click", () => {
 
 $("#quickGuestName").textContent = recipient;
 $("#personalLine").textContent = "For " + recipient;
-$("#gateFor").textContent = "For " + recipient;
 const names = recipient
   .split("&")
   .map((name) => name.trim())
@@ -158,4 +151,4 @@ $("#quickSubmit").addEventListener("click", () => {
   title.focus();
 });
 
-go("gate", false);
+startFilm();

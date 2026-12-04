@@ -45,7 +45,6 @@ const demos = [
     name: "heritage",
     title: /Heritage Edition/,
     path: "/invitation-collection/heritage.html",
-    open: "#openSeal",
     video: "#storyFilm",
     main: "#heritageCouple",
     rsvp: '.letter-menu [data-go="reply"]',
@@ -200,10 +199,12 @@ async function verifyDemo(browser, engine, demo, width, height, cinematic) {
     await checkLayout(page);
     if (engine === "chromium" && !cinematic && [390, 1440].includes(width))
       await capture(page, demo.name + "-opening-" + width);
-    const opener = page.locator(demo.open);
-    if (width === 320) await opener.press("Enter");
-    else if (width === 390) await opener.tap();
-    else await opener.click();
+    if (demo.open) {
+      const opener = page.locator(demo.open);
+      if (width === 320) await opener.press("Enter");
+      else if (width === 390) await opener.tap();
+      else await opener.click();
+    }
 
     if (cinematic && demo.video) {
       await page.waitForFunction(
