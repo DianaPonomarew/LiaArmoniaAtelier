@@ -30,29 +30,28 @@ button { cursor: pointer; }
 
 .vintage-intro {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
   z-index: 10;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) 69px;
-  place-items: center;
-  padding-block: 13px max(10px, env(safe-area-inset-bottom));
-  padding-inline: 22px;
-  padding-inline-start: max(22px, env(safe-area-inset-left));
-  padding-inline-end: max(22px, env(safe-area-inset-right));
+  height: calc(100dvh - var(--demo-bar-height));
+  overflow: hidden;
   background: var(--espresso);
 }
 
 .vintage-intro video {
+  position: relative;
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: min(100%, 620px);
-  aspect-ratio: 9 / 16;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .vintage-intro .vintage-button {
-  grid-row: 2;
+  position: absolute;
+  left: 50%;
+  bottom: max(clamp(18px, 4dvh, 38px), calc(env(safe-area-inset-bottom) + 12px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
   min-height: 48px;
   padding: 9px 23px;
   border: 3px double #8e6e48;
@@ -62,6 +61,22 @@ button { cursor: pointer; }
   font: italic 400 20px/1.15 var(--serif);
   letter-spacing: .025em;
   text-transform: none;
+}
+
+@media (orientation: landscape) {
+  .vintage-intro::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background: url(assets/vintage/opening-poster.jpg) center / cover;
+    filter: blur(18px) brightness(.48);
+  }
+
+  .vintage-intro video {
+    width: min(100%, calc((100dvh - var(--demo-bar-height)) * 0.5625));
+    margin-inline: auto;
+    object-fit: contain;
+  }
 }
 
 .vintage-page {
