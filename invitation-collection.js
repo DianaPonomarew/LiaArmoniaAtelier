@@ -27,8 +27,10 @@ let editionDraft = "";
 function selectEdition(edition) {
   const message = form.elements.message;
   form.elements.invitationFormat.value = "Signature Website";
-  if (!message.value.trim())
-    message.value = "I am interested in " + edition + ". ";
+  if (!message.value.trim() || message.value === editionDraft) {
+    editionDraft = "I am interested in " + edition + ". ";
+    message.value = editionDraft;
+  }
 }
 
 if (Object.hasOwn(services, service)) {
