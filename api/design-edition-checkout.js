@@ -82,7 +82,7 @@ export async function consultationCheckoutHandler(req,res){
       'line_items[0][quantity]':'1',
       customer_email:email,
       customer_creation:'always',
-      success_url:'https://calendly.com/atelier-liaarmonia/lia-armonia-destination-wedding-consultation',
+      success_url:'https://calendly.com/atelier-liaarmonia/private-design-consultation',
       cancel_url:`${site}/consultation.html`,
       'metadata[product]':'wedding_planning_consultation',
       'metadata[name]':name,
