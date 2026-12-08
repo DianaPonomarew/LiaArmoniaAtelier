@@ -1,3 +1,5 @@
+import { prepareConsultation } from './_consultation-order.js';
+import { VERSION } from './_consultation-legal.js';
 import { getSiteUrl, readJsonBody, sendJson, stripeRequest } from './_design-edition-stripe.js';
 
 // Server-owned prices; clients cannot supply the amount or a Stripe price ID.
@@ -72,7 +74,9 @@ export async function consultationCheckoutHandler(req,res){
     const name = clean(payload.name,120);
     const email = clean(payload.email,200).toLowerCase();
     if (name.length < 2 || !validEmail(email) || payload.accepted !== true) return sendJson(res,400,{error:'Please enter your name and email and accept the consultation terms.'});
-    const site = getSiteUrl(req);
+    const order=await prepareConsultation(payload,name,email);
+    if(!order)return sendJson(res,400,{error:'Review the current booking conditions and choose whether you want an early start.'});
+    const site='https://www.liaarmonia.com';
     const params = new URLSearchParams({
       mode:'payment',
       'managed_payments[enabled]':'false',
@@ -82,11 +86,15 @@ export async function consultationCheckoutHandler(req,res){
       'line_items[0][quantity]':'1',
       customer_email:email,
       customer_creation:'always',
-      success_url:'https://calendly.com/atelier-liaarmonia/private-design-consultation',
+      success_url:site+'/consultation-confirmation.html',
       cancel_url:`${site}/consultation.html`,
       'metadata[product]':'wedding_planning_consultation',
       'metadata[name]':name,
-      'metadata[terms_version]':'2026-11-23',
+      'metadata[terms_version]':VERSION,
+      'metadata[consent_id]':order.id,
+      'metadata[consent_hash]':order.hash,
+      'payment_intent_data[metadata][consent_id]':order.id,
+      'payment_intent_data[metadata][terms_version]':VERSION,
       'payment_intent_data[metadata][product]':'wedding_planning_consultation'
     });
     const session = await stripeRequest('/v1/checkout/sessions',{method:'POST',body:params});
