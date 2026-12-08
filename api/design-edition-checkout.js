@@ -1,3 +1,4 @@
+import withdrawalHandler from './_withdrawal.js';
 import { prepareConsultation } from './_consultation-order.js';
 import { VERSION } from './_consultation-legal.js';
 import { getSiteUrl, readJsonBody, sendJson, stripeRequest } from './_design-edition-stripe.js';
@@ -106,6 +107,7 @@ export async function consultationCheckoutHandler(req,res){
 }
 
 export default async function handler(req,res){
+  if (req.query?.action==='withdrawal') return withdrawalHandler(req,res);
   if (req.method!=='POST') {res.setHeader('Allow','POST');return sendJson(res,405,{error:'Method not allowed.'})}
   if (req.body?.product==='cinematic_save_the_date') return cinematicCheckoutHandler(req,res);
   if (req.body?.product==='wedding_planning_consultation') return consultationCheckoutHandler(req,res);
