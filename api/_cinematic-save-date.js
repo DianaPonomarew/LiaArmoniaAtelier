@@ -1,3 +1,4 @@
+import {loadFilmConsent} from './_cinematic-legal.js';
 import { put } from '@vercel/blob';
 
 export const CINEMATIC_LINK_ID = 'plink_1URYBZQvMYgiBRBOa57FgAWP';
@@ -28,13 +29,17 @@ export async function confirmCinematicSaveDateOrder(session) {
   if (!['coastaldrive','yacht'].includes(details.design) || !details.names || !details.date) {
     throw new Error('Paid Save the Date order is missing personalization details.');
   }
+  const consent=await loadFilmConsent(session);
+  const delayed=!!consent&&!consent.earlyStart;
+  const timing=delayed?'Within 48 hours after the statutory withdrawal period expires and complete information is received. Do not begin production before that period expires.':'Within 48 hours of confirmed payment and complete information.';
+  const legalHtml=consent?'<h2>Agreed booking conditions</h2><p style="white-space:pre-wrap">'+escapeHtml(['Version: '+consent.version,'Acceptance UTC: '+consent.acceptedAt,'Early production requested: '+(consent.earlyStart?'Yes':'No'),consent.earlyDeclaration,consent.terms].join('\n\n'))+'</p>':'';
   const client = session.customer_details?.email || session.customer_email || details.email || '';
   const record = {
     sessionId:session.id, paymentStatus:'paid', product:'cinematic_save_the_date',
     design:details.design, coupleNames:details.names, weddingDate:details.date,
     headline: details.title || 'Save the Date', additionalNotes: details.notes || '', customerPhone: details.phone || '',
     customerEmail:client, paidAt:new Date().toISOString(),
-    fulfillment:'awaiting_manual_render'
+    fulfillment:delayed?'awaiting_withdrawal_period':'awaiting_manual_render',...(consent?{consentId:consent.id,termsVersion:consent.version,earlyStart:consent.earlyStart}:{})
   };
   if (!process.env.BLOB_READ_WRITE_TOKEN) throw new Error('Private order storage is not configured.');
   await put(`cinematic-save-the-date/orders/${session.id}.json`, JSON.stringify(record), {
@@ -58,12 +63,12 @@ export async function confirmCinematicSaveDateOrder(session) {
   await notify({
     from,to:[studioEmail], ...(client?{reply_to:client}:{}),
     subject:`NEW PAID ORDER · ${filmName} · ${details.names.slice(0,65)}`,
-    html:`<div style="font:14px/1.7 Arial,sans-serif;max-width:640px;margin:auto;color:#2a1a16"><p style="letter-spacing:.2em">LIA ARMONÍA · DIGITAL ATELIER</p><h1 style="font:400 36px Georgia,serif">New paid Save the Date order</h1><p><b>Status:</b> Payment confirmed · Ready for personalization</p>${summary}<p><b>Delivery target:</b> Within 48 hours of confirmed payment and complete information (approximately ${escapeHtml(dueLabel)}).</p><p><b>Stripe session:</b> ${escapeHtml(session.id)}</p><p>Prepare one vertical 9:16 MP4 and deliver it to the customer's email. Phone number is provided for order-related questions.</p></div>`
+    html:`<div style="font:14px/1.7 Arial,sans-serif;max-width:640px;margin:auto;color:#2a1a16"><p style="letter-spacing:.2em">LIA ARMONÍA · DIGITAL ATELIER</p><h1 style="font:400 36px Georgia,serif">New paid Save the Date order</h1><p><b>Status:</b> Payment confirmed · ${delayed?'Awaiting withdrawal period':'Ready for personalization'}</p>${summary}<p><b>Delivery target:</b> ${escapeHtml(timing)}</p><p><b>Stripe session:</b> ${escapeHtml(session.id)}</p><p>Prepare one vertical 9:16 MP4 and deliver it to the customer's email. Phone number is provided for order-related questions.</p>${legalHtml}</div>`
   },`cinematic-owner-${session.id}`);
   if (client) await notify({
     from,to:[client],reply_to:studioEmail,
     subject:'Your Cinematic Save the Date — LIA ARMONÍA',
-    html:`<div style="font:15px/1.7 Arial,sans-serif;max-width:620px;margin:auto"><p style="letter-spacing:.2em">LIA ARMONÍA</p><h1 style="font:400 42px Georgia,serif">Your film is with the atelier.</h1><p>Thank you for your order. We are preparing your personalized Save the Date.</p>${summary}<p>Your vertical MP4 film will be delivered to this email within 48 hours of confirmed payment and complete personalization details.</p><p>Noticed a spelling mistake? Reply to this email as soon as possible.</p><p>LIA ARMONÍA · Digital Atelier</p></div>`
+    html:`<div style="font:15px/1.7 Arial,sans-serif;max-width:620px;margin:auto"><p style="letter-spacing:.2em">LIA ARMONÍA</p><h1 style="font:400 42px Georgia,serif">Your film is with the atelier.</h1><p>Thank you for your order. ${delayed?'We will begin after the statutory withdrawal period expires.':'We are preparing your personalized Save the Date.'}</p>${summary}<p>Your vertical MP4 film will be delivered to this email. ${escapeHtml(timing)}</p><p>Noticed a spelling mistake? Reply to this email as soon as possible.</p><p>LIA ARMONÍA · Digital Atelier</p>${legalHtml}</div>`
   },`cinematic-client-${session.id}`);
   return true;
 }
