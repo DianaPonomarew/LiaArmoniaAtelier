@@ -1,3 +1,4 @@
+import { confirmConsultation } from './_consultation-order.js';
 import { DESIGN_EDITION, readRawBody, sendJson, verifyStripeSignature } from './_design-edition-stripe.js';
 import { put } from '@vercel/blob';
 import { VENUE_VISUALIZATION } from './_venue-visualization.js';
@@ -57,6 +58,9 @@ export default async function handler(req, res) {
     ]);
     if (paidCheckoutEvents.has(event.type)) {
       const session = event.data?.object;
+      if (session?.payment_status === 'paid' && session?.metadata?.product === 'wedding_planning_consultation') {
+        await confirmConsultation(session);
+      }
       const isPaidEdition = session?.payment_status === 'paid'
         && session?.payment_link === DESIGN_EDITION.paymentLinkId
         && session?.metadata?.product === 'design_edition_01'
