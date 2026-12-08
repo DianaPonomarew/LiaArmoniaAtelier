@@ -1,3 +1,4 @@
+import {FILM_VERSION,saveFilmConsent} from './_cinematic-legal.js';
 import withdrawalHandler from './_withdrawal.js';
 import { prepareConsultation } from './_consultation-order.js';
 import { VERSION } from './_consultation-legal.js';
@@ -33,19 +34,27 @@ export async function cinematicCheckoutHandler(req, res) {
     if (!/^\+?[0-9().\s-]{7,25}$/.test(phone)) return sendJson(res,400,{error:'Please enter a valid phone number including country code.'});
     if (payload.accepted !== true) return sendJson(res,400,{error:'Please accept the order and privacy terms.'});
     if (notes.length > 500) return sendJson(res,400,{error:'Please keep your additional notes under 500 characters.'});
-    const site = getSiteUrl(req);
+    const order=await saveFilmConsent(payload,email);
+    if(!order)return sendJson(res,400,{error:'Please accept the current film conditions and choose your production start.'});
+    const site='https://www.liaarmonia.com';
     const headline = title === 'Custom' ? customText : title;
     const params = new URLSearchParams({
       mode: 'payment',
       'managed_payments[enabled]':'false',
       'line_items[0][price_data][currency]':'usd',
       'line_items[0][price_data][unit_amount]':String(COLLECTION_FILM_CENTS),
-      'line_items[0][price_data][product]':'prod_VST7oOVVpCR5kg',
+      'line_items[0][price_data][product_data][name]':'Personalised Collection Film — vertical MP4, one text correction',
+      'custom_text[submit][message]': order.earlyStart?'USD 149 one-time payment. Email delivery within 48 hours of payment and complete details.':'USD 149 one-time payment. Delivery within 48 hours after the statutory withdrawal period and complete details.',
       'line_items[0][quantity]':'1',
       customer_email:email,
       success_url:`${site}/cinematic-save-the-date-thank-you.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:`${site}/cinematic-save-the-date.html#personalize`,
       'metadata[product]':'cinematic_save_the_date',
+      'metadata[terms_version]':FILM_VERSION,
+      'metadata[consent_id]':order.id,
+      'metadata[consent_hash]':order.hash,
+      'payment_intent_data[metadata][consent_id]':order.id,
+      'payment_intent_data[metadata][terms_version]':FILM_VERSION,
       'metadata[design]':design,
       'metadata[names]':names,
       'metadata[date]':date,
@@ -83,7 +92,8 @@ export async function consultationCheckoutHandler(req,res){
       'managed_payments[enabled]':'false',
       'line_items[0][price_data][currency]':'usd',
       'line_items[0][price_data][unit_amount]':String(CONSULTATION_CENTS),
-      'line_items[0][price_data][product_data][name]':'Private Wedding Consultation & Curated Introductions',
+      'line_items[0][price_data][product_data][name]':'Private Wedding Consultation & Curated Introductions — 30 minutes + written summary',
+      'custom_text[submit][message]':order.earlyStart?'USD 129 one-time payment. Appointment arranged after confirmation. Early performance requested.':'USD 129 one-time payment. Performance after the statutory withdrawal period; appointment arranged by email.',
       'line_items[0][quantity]':'1',
       customer_email:email,
       customer_creation:'always',
