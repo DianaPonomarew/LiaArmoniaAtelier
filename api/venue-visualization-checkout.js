@@ -11,7 +11,7 @@ export default async function handler(req, res) {
     const owner = await verifyVenueSession(body.sessionId);
     const brief = await readBrief(owner.id);
     if (!brief || brief.status === 'submitted') return sendJson(res, 409, { error: 'This brief has already been confirmed.' });
-    if (body.termsVersion !== BOOKING_TERMS_VERSION || body.termsAccepted !== true || body.earlyStart !== true) return sendJson(res, 400, { error: 'Please review the booking conditions and expressly request the early production start before payment.' });
+    if (body.termsVersion !== BOOKING_TERMS_VERSION || body.termsAccepted !== true || body.earlyStart !== true) return sendJson(res, 400, { error: 'Please agree your individual scope and delivery schedule with the atelier, review the booking conditions and expressly request the early production start before payment.' });
     const required = ['venue_area', 'wedding_date', 'guest_count', 'atmosphere_colours', 'include'];
     if (required.some(key => !String(brief[key] || '').trim())) return sendJson(res, 400, { error: 'Please complete the five questions before continuing.' });
     const files = brief.files || [];
@@ -141,8 +141,8 @@ footer{font-size:11px;color:#bfa9a0;margin-top:54px}
 <div class="rule"></div>
 <p class="lead">Thank you. Your ${new Intl.NumberFormat('en-US', { style: 'currency', currency: session.currency || 'usd' }).format(session.amount_total / 100)} Wedding Venue Visualization payment is confirmed. Your personal design brief has been received.</p>
 <div class="details"><h2>What happens next</h2>
-<p>Our atelier will review your venue and references. Your five design images will arrive within seven calendar days after confirmed payment and receipt of a complete brief.</p>
-<p>Your two cinematic videos follow once you approve the image direction. We’ll contact you using the details supplied at checkout.</p>
+<p>${session.metadata?.terms_version === '2026-12-10' ? 'Our atelier will personally contact you to review the venue, references and next steps according to your individually agreed design schedule.' : 'Our atelier will review your venue and references. Your five design images will arrive within seven calendar days after confirmed payment and receipt of a complete brief.'}</p>
+<p>${session.metadata?.terms_version === '2026-12-10' ? 'Agreed cinematic deliverables follow your written approval of the visual direction. We’ll contact you using the details supplied at checkout.' : 'Your two cinematic videos follow once you approve the image direction. We’ll contact you using the details supplied at checkout.'}</p>
 </div>
 <a class="cta" href="${briefLink}">View my private design brief</a>
 <footer>DESIGNED WITH INTENTION · LIA ARMONÍA</footer></main>
