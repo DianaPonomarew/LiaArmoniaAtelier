@@ -1,22 +1,22 @@
-export const BOOKING_TERMS_VERSION = '2026-11-23';
+export const BOOKING_TERMS_VERSION = '2026-12-10';
 export const BOOKING_PROVIDER = "Diana Ponomarew, trading as LIA ARMONIA, Georg-Schmitt-Weg 8, 96106 Ebern, Germany";
 export const EARLY_START_NOTICE = 'I expressly request that Lia Armonia begin the commissioned service before the 14-day withdrawal period ends. I understand that, for a service contract, my withdrawal right ends once the service has been fully performed. If I withdraw earlier, proportionate payment for work already provided is due only where legally permitted.';
 export const BOOKING_TERMS = [
   [
     "Your booking",
-    "Wedding Venue Visualization is an individually commissioned creative design service for one selected wedding area: Ceremony, Dinner or Ballroom. The total package price is USD 795, including applicable taxes. There is no subscription. Your card provider may apply its own currency-conversion charges. The contract is concluded when Stripe confirms successful payment and we confirm receipt of your complete brief."
+    "Wedding Venue Visualization is an individually commissioned creative design service for one agreed wedding area, such as the ceremony, reception or ballroom. The starting commission is USD 795, including applicable taxes; a bespoke proposal may specify a different total price and scope. Before booking, we agree the creative brief, deliverables, total price and delivery schedule together in writing. There is no subscription. Your card provider may apply currency-conversion charges. The contract is concluded when Stripe confirms successful payment and we confirm receipt of your complete brief."
   ],
   [
     "What is included",
-    "You receive five design images and two final vertical videos in 9:16 format, 1080 x 1920. The work follows the venue, selected area and creative direction in your brief. The length and pacing of the two videos are agreed with you before video production, at no extra charge within this package. Source files, editable project files, construction drawings, engineering, purchasing, sourcing dossiers and on-site production are not included."
+    "The commission includes the creative design, venue-specific visualisations, detail direction and any conceptual layouts or cinematic walkthroughs specified in your individual proposal. The appropriate perspectives, video format, length and final deliverables are agreed together according to the project. Design refinements within the agreed scope are included. Source files, editable project files, construction drawings, engineering, purchasing, sourcing dossiers and on-site production are not included unless expressly agreed."
   ],
   [
     "Timing and delivery",
-    "Your five first design images arrive within seven calendar days after confirmed payment and receipt of a complete brief. We will promptly tell you if essential information is missing; that request does not restart the deadline for information already supplied. One consolidated round of reasonable adjustments to the image concept is included. Please send your feedback together. The two final videos are produced only after you expressly approve the image concept in writing, including by email or WhatsApp. We agree their delivery date with you at approval. Silence is not approval. Customer feedback delays affect the later production schedule, not work already due. If we expect a delay, we explain it and agree the next steps with you."
+    "Each commission follows a collaborative design process. Before booking, we agree the project timeline, milestones and final delivery date in writing, taking into account the creative scope, venue information and feedback. Work begins after confirmed payment and receipt of the agreed materials, subject to withdrawal rights. We stay in regular contact via mutually agreed channels, including email or WhatsApp, and arrange calls as needed to discuss key decisions. Design refinements are included within the agreed scope. Video production follows express written approval of the relevant visual direction; silence is not approval. If missing information, feedback or other circumstances affect the schedule, we explain the impact and agree any revised milestones together. Agreed deadlines remain binding unless validly adjusted."
   ],
   [
     "Changes and approval",
-    "The included correction round refines the submitted direction for the same area. A different venue or area, a new creative direction, extra images or videos, and changes to an already approved concept require a separate written scope and price accepted by you before extra work starts. Correcting our failure to meet the agreed scope does not use up the included correction round. Your statutory remedies remain unaffected."
+    "Reasonable visual perspectives and design refinements within the agreed creative direction are included; no fixed number of revisions applies unless agreed in your individual proposal. Exceptionally extensive requests or substantial changes to the agreed scope, such as additional areas or a new creative direction, may require a separate quote. We discuss and agree the additional scope, price and timing with you in writing before undertaking extra paid work. No additional charges apply without your prior approval. Corrections needed to meet the agreed scope remain included. Your statutory remedies remain unaffected."
   ],
   [
     "Creative scope and practical use",
@@ -44,7 +44,7 @@ export const BOOKING_TERMS = [
   ],
   [
     "Questions and applicable rules",
-    "Contact atelier@liaarmonia.com about your booking, changes, cancellation or complaints. German law applies, without depriving consumers of mandatory protection in their country of habitual residence. No exclusive court venue is imposed on consumers. These offer-specific conditions take priority over inconsistent general Studio Terms for this package. Mandatory liability and statutory rights are not excluded or reduced by these conditions."
+    "Contact atelier@liaarmonia.com about your booking, changes, cancellation or complaints. German law applies, without depriving consumers of mandatory protection in their country of habitual residence. No exclusive court venue is imposed on consumers. These offer-specific conditions take priority over inconsistent general Studio Terms for this package. Individually agreed written proposals take priority where they differ from these conditions, subject to mandatory rights. Existing bookings retain their agreed conditions. Mandatory liability and statutory rights are not excluded or reduced by these conditions."
   ]
 ];
 
