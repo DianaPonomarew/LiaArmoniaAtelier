@@ -64,7 +64,7 @@ export async function confirmPaidVenueBrief(session, req) {
   const id = session.metadata.brief_id;
   const brief = await readBrief(id);
   if (!brief || brief.checkoutSessionId !== session.id) throw new Error('The paid order does not match its brief.');
-  if(session.metadata.terms_version==='2026-12-12' && (session.amount_total!==79500||session.currency!=='usd'||brief.termsAcceptance?.version!=='2026-12-12'||String(brief.termsAcceptance.earlyStartRequested)!==session.metadata.early_start))throw Error('Order mismatch');
+  if(['2026-12-12','2026-12-12-v2'].includes(session.metadata.terms_version) && (session.amount_total!==79500||session.currency!=='usd'||brief.termsAcceptance?.version!==session.metadata.terms_version||String(brief.termsAcceptance.earlyStartRequested)!==session.metadata.early_start))throw Error('Order mismatch');
   const client = session.customer_details?.email || session.customer_email;
   const paidAt = brief.paidAt || new Date().toISOString();
   const phone = session.customer_details?.phone || brief.customerPhone || '';

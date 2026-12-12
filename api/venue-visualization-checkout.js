@@ -149,8 +149,8 @@ footer{font-size:11px;color:#bfa9a0;margin-top:54px}
 <div class="rule"></div>
 <p class="lead">Thank you. Your ${new Intl.NumberFormat('en-US', { style: 'currency', currency: session.currency || 'usd' }).format(session.amount_total / 100)} Wedding Venue Visualization payment is confirmed. Your personal design brief has been received.</p>
 <div class="details"><h2>What happens next</h2>
-<p>${['2026-12-10',BOOKING_TERMS_VERSION].includes(session.metadata?.terms_version) ? 'Our atelier will personally contact you to review the venue, references and next steps according to your individually agreed design schedule.' : 'Our atelier will review your venue and references. Your five design images will arrive within seven calendar days after confirmed payment and receipt of a complete brief.'}</p>
-<p>${['2026-12-10',BOOKING_TERMS_VERSION].includes(session.metadata?.terms_version) ? 'Agreed cinematic deliverables follow your written approval of the visual direction. We’ll contact you using the details supplied at checkout.' : 'Your two cinematic videos follow once you approve the image direction. We’ll contact you using the details supplied at checkout.'}</p>
+<p>${['2026-12-10','2026-12-12',BOOKING_TERMS_VERSION].includes(session.metadata?.terms_version) ? 'Our atelier will personally contact you to review the venue, references and next steps according to your individually agreed design schedule.' : 'Our atelier will review your venue and references. Your five design images will arrive within seven calendar days after confirmed payment and receipt of a complete brief.'}</p>
+<p>${['2026-12-10','2026-12-12',BOOKING_TERMS_VERSION].includes(session.metadata?.terms_version) ? 'Agreed cinematic deliverables follow your written approval of the visual direction. We’ll contact you using the details supplied at checkout.' : 'Your two cinematic videos follow once you approve the image direction. We’ll contact you using the details supplied at checkout.'}</p>
 </div>
 <a class="cta" href="${briefLink}">View my private design brief</a>
 <footer>DESIGNED WITH INTENTION · LIA ARMONÍA</footer></main>

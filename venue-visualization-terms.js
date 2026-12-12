@@ -1,4 +1,4 @@
-export const BOOKING_TERMS_VERSION = '2026-12-12';
+export const BOOKING_TERMS_VERSION = '2026-12-12-v2';
 export const BOOKING_PROVIDER = "Diana Ponomarew, trading as LIA ARMONIA, Georg-Schmitt-Weg 8, 96106 Ebern, Germany";
 export const EARLY_START_NOTICE = 'I expressly request that Lia Armonia begin the commissioned service before the 14-day withdrawal period ends. I understand that, for a service contract, my withdrawal right ends once the service has been fully performed. If I withdraw earlier, proportionate payment for work already provided is due only where legally permitted.';
 export const BOOKING_TERMS = [
@@ -32,7 +32,7 @@ export const BOOKING_TERMS = [
   ],
   [
     "Cancellation and remedies",
-    "Contact atelier@liaarmonia.com as soon as possible if you need to cancel or report a problem. Before work starts, we refund the package in full. Once work has begun, any amount retained must reflect work actually provided and be permitted by applicable law; we explain the calculation and refund the remainder. A blanket non-refundable rule does not apply. If we cannot fulfil the booking, we offer an agreed solution or refund the unprovided part. Mandatory cancellation, withdrawal and defect rights, and rights in cases of serious breach, remain unaffected."
+    "Contact atelier@liaarmonia.com as soon as possible if you need to cancel or report a problem. For new bookings, we review cancellation requests individually. We honour any refund agreed in your proposal. Outside a statutory withdrawal, the agreement and applicable law determine any payment due, including any lawful claim on termination of a contract for work. We account for savings and substitute earnings where required, explain the calculation and return any balance due. A payment or reservation alone is never treated as creative work. The withdrawal rules below remain unchanged. If we cannot fulfil the booking, we offer an agreed solution or refund the unprovided part. Mandatory cancellation, withdrawal and defect rights, and rights in cases of serious breach, remain unaffected."
   ],
   [
     "Right of withdrawal for consumers",
