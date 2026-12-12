@@ -1,3 +1,4 @@
+import {evidence} from './_evidence.js';
 import {FILM_VERSION,saveFilmConsent} from './_cinematic-legal.js';
 import withdrawalHandler from './_withdrawal.js';
 import { prepareConsultation } from './_consultation-order.js';
@@ -117,6 +118,7 @@ export async function consultationCheckoutHandler(req,res){
 }
 
 export default async function handler(req,res){
+  if (req.query?.action==='evidence')return evidence(req,res);
   if (req.query?.action==='withdrawal') return withdrawalHandler(req,res);
   if (req.method!=='POST') {res.setHeader('Allow','POST');return sendJson(res,405,{error:'Method not allowed.'})}
   if (req.body?.product==='cinematic_save_the_date') return cinematicCheckoutHandler(req,res);

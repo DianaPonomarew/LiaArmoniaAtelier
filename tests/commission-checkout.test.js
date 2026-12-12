@@ -100,3 +100,24 @@ test('signature freshness and rotating keys',async()=>{
   assert.equal(verifyStripeSignature(Buffer.from('{}'),'t='+t+',v1='+sig+',v1=old','demo'),!age);
  }
 });
+test('payment evidence requires verified studio identity and omits settlement credentials',async t=>{
+ const id='cs_live_'+'x'.repeat(30);
+ const req={method:'POST',query:{action:'evidence'},headers:{origin:'https://commission.liaarmonia.com'},body:{reference:id}};
+ const run=async()=>{let res=response();await handler(req,res);return res};
+ assert.equal((await run()).statusCode,401);
+ req.headers.apikey='mock';req.headers.authorization='Bearer mock';
+ let owner=false;
+ t.mock.method(globalThis,'fetch',async url=>url.endsWith('/auth/v1/user')?Response.json({email_confirmed_at:'mock',email:owner?'atelier@liaarmonia.com':'other@example.test'}):Response.json({id,livemode:true,metadata:{lia_installment_id:'i',lia_settlement_token:'omitted'},payment_status:'paid'}));
+ assert.equal((await run()).statusCode,403);
+ owner=true;const r=await run();assert.equal(r.statusCode,200);assert.equal(r.body.status,'paid');assert.ok(!JSON.stringify(r.body).includes('omitted'));
+});
+test('digital consent and live-link confirmation on simulated payment only',async t=>{
+ const {confirmLink}=await import('../api/_direct.js');
+ const a={id:'cs_mock',payment_link:'plink_mock',payment_intent:'pi_mock',currency:'usd',amount_total:120000,customer_email:'nobody@example.test',metadata:{commitment_version:'2026-12-12-edition'},consent:{terms_of_service:'accepted'}};
+ const evt={id:'evt_mock',created:1789000000};
+ await assert.rejects(confirmLink(a,evt),/declarations/);
+ a.custom_fields=['immediatesupply','lossofwithdrawal'].map(key=>({key,label:{custom:key},dropdown:{value:'yes',options:[{value:'yes',label:'yes'}]}}));
+ let sent=0;
+ t.mock.method(globalThis,'fetch',async url=>{if(url.includes('/payment_links/'))return Response.json({id:'plink_mock',metadata:a.metadata});sent++;return Response.json({id:'simulated'})});
+ await confirmLink(a,evt);await confirmLink(a,evt);assert.equal(sent,1);
+});
