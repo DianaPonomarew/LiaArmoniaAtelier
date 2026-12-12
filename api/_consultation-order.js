@@ -8,10 +8,9 @@ async function save(path,record){try{await put(path,JSON.stringify(record),{acce
 async function mail(to,subject,text,key){const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({from:process.env.RESEND_FROM||'Lia Armonia <atelier@liaarmonia.com>',to:[to],reply_to:studio,subject,text})});if(!r.ok)throw Error('Order confirmation delivery not accepted')}
 export async function prepareConsultation(payload,name,email){
  const snapshot=consent(payload);if(!snapshot)return null;
- const id=randomUUID(),acceptedAt=new Date().toISOString();
+ const id=orderId(payload),acceptedAt=new Date().toISOString();
  const record={id,product:'wedding_planning_consultation',amount:12900,currency:'usd',name,email,acceptedAt,...snapshot,hash:createHash('sha256').update(JSON.stringify(snapshot)).digest('hex')};
- await save('legal/consultation-consents/'+id+'.json',record);
- return record;
+ return await save('legal/consultation-consents/'+id+'.json',record);
 }
 export async function confirmConsultation(session){
  if(session?.metadata?.product!=='wedding_planning_consultation'||session.metadata.terms_version!==VERSION)return false;
@@ -23,9 +22,15 @@ export async function confirmConsultation(session){
  const receiptPath='legal/consultation-confirmations/'+session.id+'.json';
  if(await read(receiptPath))return true;
  const start=order.earlyStart?'Early start requested. Arrange an appointment only after this confirmation has been provided.':'No early start requested. Arrange performance only after the applicable statutory withdrawal period has expired.';
- const detail='Order reference: '+id+'\nPayment: USD 129 confirmed\nAcceptance (UTC): '+order.acceptedAt+'\nTerms version: '+order.version+'\nEarly start requested: '+(order.earlyStart?'Yes':'No')+'\nAcknowledgment of loss on full performance: '+(order.lossAcknowledged?'Yes':'No')+'\n'+order.declarations.early+'\n'+order.declarations.loss+'\n\n'+start+'\n\n'+order.terms+'\n\nWe will contact you to arrange your appointment. No further consultation payment is required.';
+ const detail='Order reference: '+id+'\nPayment: USD 129 confirmed\nAcceptance (UTC): '+order.acceptedAt+'\nTerms version: '+order.version+'\nEarly start requested: '+(order.earlyStart?'Yes':'No')+'\nAcknowledgment of loss on full performance: '+(order.lossAcknowledged?'Yes':'No')+'\n'+(order.earlyStart?order.declarations.early+'\n'+order.declarations.loss:'No early performance requested.')+'\n\n'+start+'\n\n'+order.terms+'\n\nWe will contact you to arrange your appointment. No further consultation payment is required.';
  await mail(order.email,'Your private consultation — LIA ARMONÍA',detail,'consultation-client-'+session.id);
  await mail(studio,'Paid consultation · '+id,order.name+'\n'+order.email+'\n'+detail,'consultation-studio-'+session.id);
  await save(receiptPath,{orderId:id,sessionId:session.id,acceptedAt:new Date().toISOString(),recordedAt:paid.recordedAt});
  return true;
+}
+
+function orderId(payload){
+ if(!/^[a-f0-9-]{36}$/.test(payload.requestId||''))return randomUUID();
+ const h=createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+ return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20,32)].join('-');
 }

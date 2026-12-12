@@ -9,7 +9,7 @@ const rows = data => fields.filter(key => data[key]).map(key => `<tr><td style="
 function bookingConditions(brief) {
   const terms = brief.termsAcceptance;
   if (!terms) return '';
-  return `<hr><h2>Your agreed booking conditions</h2><p>Version ${esc(terms.version)}. Accepted ${esc(terms.acceptedAt)}.</p><p>${esc(terms.provider)}</p><h3>Your early-start request</h3><p>${esc(terms.earlyStartNotice)}</p>${terms.sections.map(([heading, text]) => `<h3>${esc(heading)}</h3><p>${esc(text)}</p>`).join('')}`;
+  return `<hr><h2>Your agreed booking conditions</h2><p>Version ${esc(terms.version)}. Accepted ${esc(terms.acceptedAt)}.</p><p>${esc(terms.provider)}</p><h3>Production timing</h3><p>${esc(terms.earlyStartNotice)}</p>${terms.sections.map(([heading, text]) => `<h3>${esc(heading)}</h3><p>${esc(text)}</p>`).join('')}`;
 }
 async function email(payload, idempotencyKey) {
   if (!process.env.RESEND_API_KEY) return;
@@ -64,15 +64,16 @@ export async function confirmPaidVenueBrief(session, req) {
   const id = session.metadata.brief_id;
   const brief = await readBrief(id);
   if (!brief || brief.checkoutSessionId !== session.id) throw new Error('The paid order does not match its brief.');
+  if(session.metadata.terms_version==='2026-12-12' && (session.amount_total!==79500||session.currency!=='usd'||brief.termsAcceptance?.version!=='2026-12-12'||String(brief.termsAcceptance.earlyStartRequested)!==session.metadata.early_start))throw Error('Order mismatch');
   const client = session.customer_details?.email || session.customer_email;
   const paidAt = brief.paidAt || new Date().toISOString();
   const phone = session.customer_details?.phone || brief.customerPhone || '';
-  const payload = { ...brief, status: 'submitted', customerEmail: client, customerPhone: phone, paidAt };
+  const payload = { ...brief, status: 'submitted', customerEmail: client, customerPhone: phone, paymentIntent:session.payment_intent, paidAt };
   await saveBrief(id, payload);
   const from = process.env.RESEND_FROM || 'Lia Armonia <onboarding@resend.dev>';
   const link = briefUrl(req, id);
   const summary = `<table>${rows(brief)}</table><h3>Files received</h3><ul>${(brief.files || []).map(file => `<li>${esc(file.name)} (${esc(file.kind)})</li>`).join('')}</ul>`;
-  const timing = '<p>Your brief is with the atelier. Your five design images will arrive within seven calendar days of confirmed payment and receipt of the complete brief. Your two final videos are created after approval of the image concept.</p>';
+  const timing = brief.termsAcceptance ? '<p>Your design milestones follow the schedule agreed in writing. We will confirm materials and start permissions before creative work begins.</p>' : '<p>Your brief is with the atelier. Your five design images will arrive within seven calendar days of confirmed payment and receipt of the complete brief. Your two final videos are created after approval of the image concept.</p>';
   const delivery = '<p>The atelier will deliver your images and videos via WhatsApp, or send a download link by SMS to the mobile number provided at checkout.</p>';
   const contact = `<p>Customer email: ${esc(client)}</p><p>Delivery mobile number: ${esc(phone)}</p>${phone ? `<p><a href="https://wa.me/${phone.replace(/\D/g, '')}">Open WhatsApp</a></p>` : ''}`;
   const conditions = bookingConditions(brief);

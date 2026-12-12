@@ -1,4 +1,4 @@
-export const BOOKING_TERMS_VERSION = '2026-12-10';
+export const BOOKING_TERMS_VERSION = '2026-12-12';
 export const BOOKING_PROVIDER = "Diana Ponomarew, trading as LIA ARMONIA, Georg-Schmitt-Weg 8, 96106 Ebern, Germany";
 export const EARLY_START_NOTICE = 'I expressly request that Lia Armonia begin the commissioned service before the 14-day withdrawal period ends. I understand that, for a service contract, my withdrawal right ends once the service has been fully performed. If I withdraw earlier, proportionate payment for work already provided is due only where legally permitted.';
 export const BOOKING_TERMS = [
@@ -12,7 +12,7 @@ export const BOOKING_TERMS = [
   ],
   [
     "Timing and delivery",
-    "Each commission follows a collaborative design process. Before booking, we agree the project timeline, milestones and final delivery date in writing, taking into account the creative scope, venue information and feedback. Work begins after confirmed payment and receipt of the agreed materials, subject to withdrawal rights. We stay in regular contact via mutually agreed channels, including email or WhatsApp, and arrange calls as needed to discuss key decisions. Design refinements are included within the agreed scope. Video production follows express written approval of the relevant visual direction; silence is not approval. If missing information, feedback or other circumstances affect the schedule, we explain the impact and agree any revised milestones together. Agreed deadlines remain binding unless validly adjusted."
+    "For new orders, production starts no earlier than 3 January 2027 (Berlin), after payment, complete materials and applicable permissions. Unless expressly requested, work waits until any statutory withdrawal period expires. Existing delivery dates stand. Each commission follows a collaborative design process. Before booking, we agree the project timeline, milestones and final delivery date in writing, taking into account the creative scope, venue information and feedback. Work begins after confirmed payment and receipt of the agreed materials, subject to withdrawal rights. We stay in regular contact via mutually agreed channels, including email or WhatsApp, and arrange calls as needed to discuss key decisions. Design refinements are included within the agreed scope. Video production follows express written approval of the relevant visual direction; silence is not approval. If missing information, feedback or other circumstances affect the schedule, we explain the impact and agree any revised milestones together. Agreed deadlines remain binding unless validly adjusted."
   ],
   [
     "Changes and approval",

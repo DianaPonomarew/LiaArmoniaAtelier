@@ -11,7 +11,7 @@ export default async function handler(req, res) {
     const owner = await verifyVenueSession(body.sessionId);
     const brief = await readBrief(owner.id);
     if (!brief || brief.status === 'submitted') return sendJson(res, 409, { error: 'This brief has already been confirmed.' });
-    if (body.termsVersion !== BOOKING_TERMS_VERSION || body.termsAccepted !== true || body.earlyStart !== true) return sendJson(res, 400, { error: 'Please agree your individual scope and delivery schedule with the atelier, review the booking conditions and expressly request the early production start before payment.' });
+    if (body.termsVersion !== BOOKING_TERMS_VERSION || body.termsAccepted !== true || typeof body.earlyStart !== 'boolean') return sendJson(res, 400, { error: 'Please agree your individual scope and delivery schedule with the atelier, review the booking conditions before payment.' });
     const required = ['venue_area', 'wedding_date', 'guest_count', 'atmosphere_colours', 'include'];
     if (required.some(key => !String(brief[key] || '').trim())) return sendJson(res, 400, { error: 'Please complete the five questions before continuing.' });
     const files = brief.files || [];
@@ -25,29 +25,34 @@ export default async function handler(req, res) {
       const found = await list({ prefix: file.pathname, limit: 1 });
       if (!found.blobs.some(blob => blob.pathname === file.pathname)) return sendJson(res, 400, { error: 'Please finish every upload before paying.' });
     }
-    const termsAcceptance = brief.termsAcceptance?.version === BOOKING_TERMS_VERSION ? brief.termsAcceptance : {
+    const termsAcceptance = {
       version: BOOKING_TERMS_VERSION,
       acceptedAt: new Date().toISOString(),
-      earlyStartRequested: true,
-      earlyStartNotice: EARLY_START_NOTICE,
+      earlyStartRequested: body.earlyStart,
+      earlyStartNotice: body.earlyStart ? EARLY_START_NOTICE : 'No early start requested. Wait for the applicable withdrawal period to expire.',
       provider: BOOKING_PROVIDER,
       sections: BOOKING_TERMS
     };
     if (brief.checkoutSessionId) {
       const previous = await stripeRequest(`/v1/checkout/sessions/${encodeURIComponent(brief.checkoutSessionId)}`);
       if (previous.status === 'open') {
+        if(brief.termsAcceptance?.version!==BOOKING_TERMS_VERSION||brief.termsAcceptance?.earlyStartRequested!==body.earlyStart)
+          return sendJson(res,409,{error:'An earlier checkout is open with different terms. Please contact the atelier before paying.'});
         // Preserve the price and accepted conditions of an existing open checkout.
         // New commissions use the current package price. Existing offers remain valid.
         return sendJson(res, 200, { url: previous.url });
       }
       if (previous.status === 'complete') return sendJson(res, 409, { error: 'Your payment is already being confirmed.' });
     }
-    const site = getSiteUrl(req);
+    const site = 'https://www.liaarmonia.com';
+    const key='venue-'+owner.id+'-'+(brief.checkoutSessionId||'first')+'-'+Number(body.earlyStart);
+    const snapshot={...brief,termsAcceptance,status:'awaiting_payment'};
+    await saveBrief(owner.id,snapshot);
     const params = new URLSearchParams({
       mode: 'payment',
       'managed_payments[enabled]': 'false',
       'phone_number_collection[enabled]': 'true',
-      'custom_text[submit][message]': 'Please provide your mobile number so the atelier can deliver your design images and videos via WhatsApp or send a download link by SMS.',
+      'custom_text[submit][message]': termsAcceptance.earlyStartNotice+' For new orders, production starts no earlier than 3 January 2027 (Berlin), after payment, complete materials and applicable permissions. Unless expressly requested, work waits until any statutory withdrawal period expires. Existing delivery dates stand. Please provide your mobile number so the atelier can deliver your design images and videos via WhatsApp or send a download link by SMS.',
       success_url: `${site}/venue-visualization-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/venue-visualization-brief.html?session_id=${encodeURIComponent(owner.id)}`,
       'line_items[0][price_data][currency]': VENUE_VISUALIZATION.currency,
@@ -56,13 +61,16 @@ export default async function handler(req, res) {
       'line_items[0][quantity]': '1',
       'metadata[product]': VENUE_VISUALIZATION.product,
       'metadata[brief_id]': owner.id,
+      'metadata[early_start]':String(body.earlyStart),
+      'payment_intent_data[metadata][brief_id]':owner.id,
+      'payment_intent_data[metadata][terms_version]':BOOKING_TERMS_VERSION,
       'metadata[terms_version]': BOOKING_TERMS_VERSION,
       client_reference_id: owner.id,
       'payment_intent_data[metadata][product]': VENUE_VISUALIZATION.product,
       customer_creation: 'always',
       integration_identifier: 'lia_venue_visualization_qxjrwkde'
     });
-    const session = await stripeRequest('/v1/checkout/sessions', { method: 'POST', body: params });
+    const session = await stripeRequest('/v1/checkout/sessions', { method: 'POST', body: params, idempotencyKey:key });
     await saveBrief(owner.id, { ...brief, termsAcceptance, status: 'awaiting_payment', checkoutSessionId: session.id });
     return sendJson(res, 200, { url: session.url });
   } catch (error) { return sendJson(res, error.statusCode || 500, { error: error.message || 'Checkout could not be opened.' }); }
@@ -141,8 +149,8 @@ footer{font-size:11px;color:#bfa9a0;margin-top:54px}
 <div class="rule"></div>
 <p class="lead">Thank you. Your ${new Intl.NumberFormat('en-US', { style: 'currency', currency: session.currency || 'usd' }).format(session.amount_total / 100)} Wedding Venue Visualization payment is confirmed. Your personal design brief has been received.</p>
 <div class="details"><h2>What happens next</h2>
-<p>${session.metadata?.terms_version === '2026-12-10' ? 'Our atelier will personally contact you to review the venue, references and next steps according to your individually agreed design schedule.' : 'Our atelier will review your venue and references. Your five design images will arrive within seven calendar days after confirmed payment and receipt of a complete brief.'}</p>
-<p>${session.metadata?.terms_version === '2026-12-10' ? 'Agreed cinematic deliverables follow your written approval of the visual direction. We’ll contact you using the details supplied at checkout.' : 'Your two cinematic videos follow once you approve the image direction. We’ll contact you using the details supplied at checkout.'}</p>
+<p>${['2026-12-10',BOOKING_TERMS_VERSION].includes(session.metadata?.terms_version) ? 'Our atelier will personally contact you to review the venue, references and next steps according to your individually agreed design schedule.' : 'Our atelier will review your venue and references. Your five design images will arrive within seven calendar days after confirmed payment and receipt of a complete brief.'}</p>
+<p>${['2026-12-10',BOOKING_TERMS_VERSION].includes(session.metadata?.terms_version) ? 'Agreed cinematic deliverables follow your written approval of the visual direction. We’ll contact you using the details supplied at checkout.' : 'Your two cinematic videos follow once you approve the image direction. We’ll contact you using the details supplied at checkout.'}</p>
 </div>
 <a class="cta" href="${briefLink}">View my private design brief</a>
 <footer>DESIGNED WITH INTENTION · LIA ARMONÍA</footer></main>

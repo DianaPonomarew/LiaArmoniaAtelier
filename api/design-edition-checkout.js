@@ -44,7 +44,7 @@ export async function cinematicCheckoutHandler(req, res) {
       'line_items[0][price_data][currency]':'usd',
       'line_items[0][price_data][unit_amount]':String(COLLECTION_FILM_CENTS),
       'line_items[0][price_data][product_data][name]':'Personalised Collection Film — vertical MP4, one text correction',
-      'custom_text[submit][message]': order.earlyStart?'USD 149 one-time payment. Email delivery within 48 hours of payment and complete details.':'USD 149 one-time payment. Delivery within 48 hours after the statutory withdrawal period and complete details.',
+      'custom_text[submit][message]': order.earlyStart?'USD 149. Early production requested. Delivery by email within 48 hours of the latest applicable starting point (3 January 2027, Berlin time, confirmed payment, complete details and contract confirmation, or expiry of the statutory withdrawal period if no early start is requested).':'USD 149. Standard start. Delivery by email within 48 hours of the latest applicable starting point (3 January 2027, Berlin time, confirmed payment, complete details and contract confirmation, or expiry of the statutory withdrawal period if no early start is requested).',
       'line_items[0][quantity]':'1',
       customer_email:email,
       success_url:`${site}/cinematic-save-the-date-thank-you.html?session_id={CHECKOUT_SESSION_ID}`,
@@ -70,7 +70,7 @@ export async function cinematicCheckoutHandler(req, res) {
       'customer_creation':'always',
       'payment_method_types[0]':'card'
     });
-    const session = await stripeRequest('/v1/checkout/sessions',{method:'POST',body:params});
+    const session = await stripeRequest('/v1/checkout/sessions',{method:'POST',body:params,idempotencyKey:'lia-'+order.id});
     if (!session?.url || !session.id) throw new Error('Checkout could not be opened.');
     return sendJson(res,200,{url:session.url});
   } catch(error) {
@@ -93,7 +93,7 @@ export async function consultationCheckoutHandler(req,res){
       'line_items[0][price_data][currency]':'usd',
       'line_items[0][price_data][unit_amount]':String(CONSULTATION_CENTS),
       'line_items[0][price_data][product_data][name]':'Private Wedding Consultation & Curated Introductions — 30 minutes + written summary',
-      'custom_text[submit][message]':order.earlyStart?'USD 129 one-time payment. Appointment arranged after confirmation. Early performance requested.':'USD 129 one-time payment. Performance after the statutory withdrawal period; appointment arranged by email.',
+      'custom_text[submit][message]':order.earlyStart?'New calls: 28–30 Dec 2026, then regular days from 2 Jan 2027, subject to availability. USD 129 one-time payment. Appointment arranged after confirmation. Early performance requested.':'New calls: 28–30 Dec 2026, then regular days from 2 Jan 2027, subject to availability. USD 129 one-time payment. Performance after the statutory withdrawal period; appointment arranged by email.',
       'line_items[0][quantity]':'1',
       customer_email:email,
       customer_creation:'always',
@@ -108,7 +108,7 @@ export async function consultationCheckoutHandler(req,res){
       'payment_intent_data[metadata][terms_version]':VERSION,
       'payment_intent_data[metadata][product]':'wedding_planning_consultation'
     });
-    const session = await stripeRequest('/v1/checkout/sessions',{method:'POST',body:params});
+    const session = await stripeRequest('/v1/checkout/sessions',{method:'POST',body:params,idempotencyKey:'lia-'+order.id});
     if(!session?.url || !session.id) throw Error('Checkout could not be opened.');
     return sendJson(res,200,{url:session.url});
   } catch(error) {

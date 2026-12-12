@@ -129,7 +129,7 @@ export async function readJsonBody(req) {
   }
 }
 
-export async function stripeRequest(endpoint, { method = 'GET', body } = {}) {
+export async function stripeRequest(endpoint, { method = 'GET', body, idempotencyKey } = {}) {
   const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
   if (!secretKey || !/^(sk|rk)_(live|test)_[A-Za-z0-9]+$/.test(secretKey)) {
     const error = new Error('Stripe is not configured.');
@@ -141,6 +141,7 @@ export async function stripeRequest(endpoint, { method = 'GET', body } = {}) {
     method,
     headers: {
       Authorization: `Bearer ${secretKey}`,
+      ...(idempotencyKey ? {'Idempotency-Key': idempotencyKey} : {}),
       'Stripe-Version': '2026-08-26.dahlia',
       ...(body ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {})
     },
@@ -207,13 +208,11 @@ export function verifyStripeSignature(rawBody, signatureHeader, endpointSecret) 
     const [key, value] = part.split('=');
     return [key, value];
   }));
-  if (!parts.t || !parts.v1) return false;
+  if (!/^\d+$/.test(parts.t||'') || Math.abs(Date.now()/1000-Number(parts.t))>300) return false;
 
   const signedPayload = `${parts.t}.${rawBody.toString('utf8')}`;
   const expected = crypto.createHmac('sha256', endpointSecret).update(signedPayload).digest('hex');
-  const provided = Buffer.from(parts.v1, 'hex');
-  const expectedBuffer = Buffer.from(expected, 'hex');
-  return provided.length === expectedBuffer.length && crypto.timingSafeEqual(provided, expectedBuffer);
+  return signatureHeader.split(',').some(part=>/^v1=[0-9a-f]{64}$/.test(part)&&crypto.timingSafeEqual(Buffer.from(part.slice(3),'hex'),Buffer.from(expected,'hex')));
 }
 
 export function protectedFilePath(downloadKey) {

@@ -146,7 +146,7 @@ async function loadSavedBrief() {
       for (const name of ['terms_accepted', 'early_start']) {
         const field = form.elements.namedItem(name);
         field.disabled = false;
-        field.checked = data.brief.termsAcceptance?.version === BOOKING_TERMS_VERSION;
+        field.checked = data.brief.termsAcceptance?.version === BOOKING_TERMS_VERSION && (name==='terms_accepted'||data.brief.termsAcceptance.earlyStartRequested===true);
       }
       submitButton.disabled = false;
       submitButton.textContent = 'Continue to payment - $795';

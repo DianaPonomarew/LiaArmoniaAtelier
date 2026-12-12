@@ -1,10 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import handler from '../api/design-edition-checkout.js';
+import {registerHooks} from 'node:module';
+globalThis.orders=new Map();
+registerHooks({
+ resolve(id,c,next){return id==='@vercel/blob'?{url:'mock:storage',shortCircuit:true}:next(id,c)},
+ load(url,c,next){return url==='mock:storage'?{format:'module',shortCircuit:true,source:`
+ export async function put(k,v){if(globalThis.orders.has(k))throw Error('exists');globalThis.orders.set(k,v)}
+ export async function get(k){if(!globalThis.orders.has(k))return null;return {statusCode:200,stream:globalThis.orders.get(k)}}`}:next(url,c)}
+});
+process.env.BLOB_READ_WRITE_TOKEN=process.env.RESEND_API_KEY='mock';
+const {default:handler}=await import('../api/design-edition-checkout.js');
 
 const request = body => ({ method: 'POST', headers: { host: 'www.liaarmonia.com' }, body });
 const response = () => ({ setHeader() {}, end(body) { this.body = JSON.parse(body); } });
-const film = { product: 'cinematic_save_the_date', design: 'yacht', names: 'Alex & Sam', date: '2027-08-18', title: 'Save the Date', email: 'review@example.com', phone: '+1 555 010 0100', accepted: true };
+const film = { product: 'cinematic_save_the_date', termsVersion:'2026-12-12-film-v4',earlyStart:false,privacyAcknowledged:true,design: 'yacht', names: 'Alex & Sam', date: '2027-08-18', title: 'Save the Date', email: 'review@example.com', phone: '+1 555 010 0100', accepted: true };
 
 function mockCheckout(t) {
   // No Stripe request or payment is made by these regression checks.
@@ -31,15 +40,15 @@ test('collection checkout enforces the advertised amount and retains fulfillment
   assert.match(p.get('success_url'), /cinematic-save-the-date-thank-you\.html\?session_id=/);
 });
 
-test('wedding planning checkout enforces $149 and retains the active 30-minute calendar', async t => {
+test('wedding planning checkout enforces $129 and returns to confirmation', async t => {
   mockCheckout(t);
   const res = response();
-  await handler(request({ product: 'wedding_planning_consultation', name: 'Alex', email: 'review@example.com', accepted: true, unit_amount: 1 }), res);
+  await handler(request({ product: 'wedding_planning_consultation', name: 'Alex', email: 'review@example.com', accepted: true, termsVersion:'2026-12-07-v3',earlyStart:false,lossAcknowledged:false,privacyAcknowledged:true, unit_amount: 1 }), res);
   assert.equal(res.statusCode, 200);
   const p = mockCheckout.params;
-  assert.equal(p.get('line_items[0][price_data][unit_amount]'), '14900');
+  assert.equal(p.get('line_items[0][price_data][unit_amount]'), '12900');
   assert.equal(p.get('metadata[product]'), 'wedding_planning_consultation');
-  assert.equal(p.get('success_url'), 'https://calendly.com/atelier-liaarmonia/lia-armonia-destination-wedding-consultation');
+  assert.equal(p.get('success_url'), 'https://www.liaarmonia.com/consultation-confirmation.html');
   assert.match(p.get('cancel_url'), /\/consultation\.html$/);
 });
 
@@ -70,4 +79,24 @@ test('general service consultations cannot create a paid checkout', async t => {
   assert.equal(res.statusCode, 400);
   assert.match(res.body.error, /complimentary/);
   assert.equal(network.mock.callCount(), 0);
+});
+test('retry binds identical film consent and rejects missing choice',async t=>{
+ mockCheckout(t);
+ const data={...film,requestId:crypto.randomUUID()};
+ const run=async body=>{const r=response();await handler(request(body),r);return r.statusCode};
+ assert.equal(await run({...data,earlyStart:null}),400);
+ assert.equal(await run(data),200);
+ const hash=mockCheckout.params.get('metadata[consent_hash]');
+ assert.ok(hash);
+ assert.equal(await run(data),200);
+ assert.equal(hash,mockCheckout.params.get('metadata[consent_hash]'));
+});
+test('signature freshness and rotating keys',async()=>{
+ const {verifyStripeSignature}=await import('../api/_design-edition-stripe.js');
+ const {createHmac}=await import('node:crypto');
+ for(const age of [0,600]){
+  const t=Math.floor(Date.now()/1000)-age;
+  const sig=createHmac('sha256','demo').update(t+'.{}').digest('hex');
+  assert.equal(verifyStripeSignature(Buffer.from('{}'),'t='+t+',v1='+sig+',v1=old','demo'),!age);
+ }
 });

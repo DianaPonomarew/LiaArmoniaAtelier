@@ -1,3 +1,4 @@
+import {confirmLink} from './_direct.js';
 import { confirmConsultation } from './_consultation-order.js';
 import { DESIGN_EDITION, readRawBody, sendJson, verifyStripeSignature } from './_design-edition-stripe.js';
 import { put } from '@vercel/blob';
@@ -57,6 +58,14 @@ export default async function handler(req, res) {
       'checkout.session.async_payment_succeeded'
     ]);
     if (paidCheckoutEvents.has(event.type)) {
+      const paid=event.data?.object;
+      if(paid?.payment_status==='paid'){
+        if(paid.payment_link)await confirmLink(paid,event);
+        if(paid.metadata?.lia_installment_id && paid.metadata?.lia_settlement_token){
+          const result=await fetch('https://commission.liaarmonia.com/api/stripe-webhook',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:event.id})});
+          if(!result.ok||!(await result.json()).settled)throw Error('Settlement pending');
+        }
+      }
       const session = event.data?.object;
       if (session?.payment_status === 'paid' && session?.metadata?.product === 'wedding_planning_consultation') {
         await confirmConsultation(session);
@@ -64,7 +73,7 @@ export default async function handler(req, res) {
       const isPaidEdition = session?.payment_status === 'paid'
         && session?.payment_link === DESIGN_EDITION.paymentLinkId
         && session?.metadata?.product === 'design_edition_01'
-        && session?.metadata?.edition === 'burgundy_chartreuse';
+        && session?.metadata?.edition === 'burgundy_chartreuse' && (!session.metadata.commitment_version || (session.amount_total===120000 && session.currency==='usd'));
       if (isPaidEdition) {
         await grantEditionAccess(session);
       }
@@ -72,13 +81,13 @@ export default async function handler(req, res) {
         await confirmCinematicSaveDateOrder(session);
       }
       if (session?.payment_status === 'paid' && session?.metadata?.product === VENUE_VISUALIZATION.product) {
-        await recordVenueVisualizationPayment(session);
         await confirmPaidVenueBrief(session, req);
+        await recordVenueVisualizationPayment(session);
       }
     }
 
     return sendJson(res, 200, { received: true });
   } catch (error) {
-    return sendJson(res, 400, { error: error.message || 'Webhook could not be processed.' });
+    return sendJson(res, 500, { error: 'Confirmation pending. Please retry.' });
   }
 }
