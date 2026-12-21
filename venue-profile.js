@@ -8,7 +8,7 @@
   const labels = ['Property', 'Experiences', 'Profile & images', 'Review'];
   const offerCode = new URLSearchParams(location.search).get('offer') || '';
   let commercialOffer = null;
-  let step = 0, sending = false, submission = null, selectedPhotos = [];
+  let step = 0, sending = false, submission = null;
   const previews = [];
   let mainPreviewUrl = '', galleryPreviewUrls = [];
   const imageFiles = () => [mainImage.files[0], ...photos.files].filter(Boolean);
@@ -45,7 +45,6 @@
     if (index === 2) {
       if (form.elements.short_description.value.trim().split(/\s+/).filter(Boolean).length > 25) { focusInvalid(form.elements.short_description, 'Please keep your introduction to one sentence and no more than 25 words.'); return false; }
       if (mainImage.files.length !== 1) { focusInvalid(mainImage, 'Please choose one main image for your profile.'); return false; }
-      if (photos.files.length < 3 || photos.files.length > 6) { focusInvalid(photos, 'Please select 3–6 gallery images. You have selected ' + photos.files.length + '.'); return false; }
       for (const file of imageFiles()) if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) { focusInvalid(photos, 'Please use JPEG, PNG or WebP images up to 20 MB each.'); return false; }
     }
     if (index === 3) {
@@ -98,7 +97,7 @@
     document.getElementById('featureIntro').textContent = data.get('short_description');
     document.getElementById('featureExperiences').textContent = data.getAll('experiences').join(' · ');
     const previewGallery = document.getElementById('featureGallery'); previewGallery.replaceChildren();
-    galleryPreviewUrls.forEach((url, i) => { const img = document.createElement('img'); img.src = url; img.alt = 'Gallery photograph ' + (i + 1); previewGallery.append(img); });
+    galleryPreviewUrls.forEach((url, i) => { const img = document.createElement('img'); img.loading = 'lazy'; img.src = url; img.alt = 'Gallery photograph ' + (i + 1); previewGallery.append(img); });
   }
   next.addEventListener('click', () => { if (!sending && validate(step) && step < 3) { step++; show(); } });
   back.addEventListener('click', () => { if (!sending && step > 0) { step--; show(); } });
@@ -110,16 +109,16 @@
     if (['eligible_categories', 'legal_operator', 'business_address', 'signatory_name', 'signatory_role', 'invoice_currency', 'email', 'venue_name'].includes(event.target.name)) form.elements.terms_acceptance.checked = false;
   });
   function updateImages() {
-    submission = null; selectedPhotos = [];
+    submission = null;
     previews.splice(0).forEach(url => URL.revokeObjectURL(url)); gallery.replaceChildren();
     const mainPreview = document.getElementById('mainImagePreview'); mainPreview.replaceChildren(); mainPreviewUrl = ''; galleryPreviewUrls = [];
     if (mainImage.files[0]) {
       const file = mainImage.files[0], img = document.createElement('img'), caption = document.createElement('p');
       mainPreviewUrl = URL.createObjectURL(file); previews.push(mainPreviewUrl); img.src = mainPreviewUrl; img.alt = 'Your selected main image'; caption.className = 'hint'; caption.textContent = file.name; mainPreview.append(img, caption);
     }
-    [...photos.files].slice(0, 6).forEach((file, i) => {
+    [...photos.files].forEach((file, i) => {
       const figure = document.createElement('figure'), img = document.createElement('img'), caption = document.createElement('figcaption');
-      const url = URL.createObjectURL(file); previews.push(url); galleryPreviewUrls.push(url); img.src = url; img.alt = 'Gallery photograph ' + (i + 1);
+      const url = URL.createObjectURL(file); previews.push(url); galleryPreviewUrls.push(url); img.loading = 'lazy'; img.src = url; img.alt = 'Gallery photograph ' + (i + 1);
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.textContent = 'Remove';
@@ -133,6 +132,7 @@
     });
   }
   mainImage.addEventListener('change', updateImages); 
+  photos.required = false;
   const galleryFiles = Array.from(photos.files);
   const hint = document.getElementById('galleryHint');
   hint.setAttribute('aria-live', 'polite');
@@ -141,9 +141,7 @@
     galleryFiles.forEach(file => transfer.items.add(file));
     photos.files = transfer.files;
     const count = galleryFiles.length;
-    hint.textContent = [count + ' of 6 selected.',
-      count < 3 ? 'Add at least ' + (3 - count) + ' more.' : '',
-      ...messages].filter(Boolean).join(' ');
+    hint.textContent = [count + ' selected. Up to 20 MB per image.', ...messages].join(' ');
     status.textContent = '';
     updateImages();
   }
@@ -154,8 +152,6 @@
         messages.add('Skipped ' + file.name + ' (JPEG, PNG or WebP up to 20 MB only).');
       } else if (galleryFiles.some(old => old.name === file.name && old.size === file.size && old.lastModified === file.lastModified)) {
         messages.add('Already selected: ' + file.name + '.');
-      } else if (galleryFiles.length >= 6) {
-        messages.add('Extra images skipped. Remove a photo to replace it.');
       } else {
         galleryFiles.push(file);
       }
@@ -194,14 +190,9 @@
     for (const key of ['image_rights', 'editorial_consent', 'privacy_acknowledged', 'authorized_contact', 'publish_pricing', 'terms_acceptance']) body[key] = data.get(key) === 'on';
     const controls = [...form.querySelectorAll('input,textarea,select,button')]; controls.forEach(control => { control.disabled = true; });
     try {
-      if (selectedPhotos.length !== chosenImages.length) {
-        const prepared = [];
-        for (const [i, file] of chosenImages.entries()) { status.textContent = 'Preparing image ' + (i + 1) + ' of ' + chosenImages.length + '…'; prepared.push(await jpeg(file)); }
-        selectedPhotos = prepared;
-      }
       if (!submission) { status.textContent = 'Saving your property details…'; submission = await post({ ...body, action: 'create' }); }
       if (!submission.submissionId || !submission.uploadToken) throw new Error('Your submission could not be started. Please contact the atelier.');
-      for (let i = submission.uploadedCount || 0; i < selectedPhotos.length; i++) { status.textContent = 'Uploading photograph ' + (i + 1) + ' of ' + selectedPhotos.length + '…'; await post({ action: 'photo', id: submission.submissionId, uploadToken: submission.uploadToken, number: i, base64: selectedPhotos[i] }); submission.uploadedCount = i + 1; }
+      for (let i = submission.uploadedCount || 0; i < chosenImages.length; i++) { status.textContent = 'Uploading photograph ' + (i + 1) + ' of ' + chosenImages.length + '…'; await post({ action: 'photo', id: submission.submissionId, uploadToken: submission.uploadToken, number: i, base64: await jpeg(chosenImages[i]) }); submission.uploadedCount = i + 1; }
       status.textContent = 'Completing your private submission…';
       const result = await post({ action: 'complete', id: submission.submissionId, uploadToken: submission.uploadToken });
       document.getElementById('wizard').hidden = true;

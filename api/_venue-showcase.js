@@ -62,9 +62,9 @@ function validate(b) {
   data.website = url(b.website, 'your website');
   data.brochure_url = url(b.brochure_url, 'your brochure or floor plan');
   data.media_url = url(b.media_url, 'your additional image folder');
-  data.image_filenames = (Array.isArray(b.photo_names) ? b.photo_names : []).slice(0, 7).map(name => clean(name, 200));
+  data.image_filenames = (Array.isArray(b.photo_names) ? b.photo_names : []).map(name => clean(name, 200));
   if (data.image_layout === 'hero_and_gallery') {
-    if (!Array.isArray(b.photo_names) || b.photo_names.length < 4 || b.photo_names.length > 7 || data.image_filenames.some(name => !name)) throw new Error('Please select one main image and 3–6 separate gallery images.');
+    if (!Array.isArray(b.photo_names) || b.photo_names.length < 1 || data.image_filenames.some(name => !name)) throw new Error('Please select a main image.');
     data.main_image_filename = data.image_filenames[0];
     data.gallery_filenames = data.image_filenames.slice(1);
   }
@@ -91,8 +91,18 @@ async function save(record, overwrite = true) {
   await put(details(record.id), JSON.stringify(record), { access: 'private', addRandomSuffix: false, allowOverwrite: overwrite, contentType: 'application/json', token: blobToken() });
 }
 async function photosFor(id) {
-  const result = await list({ prefix: folder(id) + 'photo-', limit: 10, token: blobToken() });
-  return (result.blobs || []).filter(b => new RegExp('^venue-submissions/' + id + '/photo-[0-6]\\.jpg$').test(b.pathname)).map(b => Number(b.pathname.match(/photo-(\d)/)[1])).sort();
+  const numbers = [];
+  const prefix = folder(id) + 'photo-';
+  let cursor;
+  do {
+    const page = await list({ prefix, cursor, token: blobToken() });
+    for (const blob of page.blobs) {
+      const match = blob.pathname.slice(prefix.length).match(/^(\d+)\.jpg$/);
+      if (match) numbers.push(Number(match[1]));
+    }
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return numbers.sort((a, b) => a - b);
 }
 function headers(res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -192,7 +202,7 @@ export default async function venueOnboarding(req, res) {
     if (!['uploading', 'submitted'].includes(record.status)) return res.status(409).json({ ok: false, error: 'This submission cannot be changed.' });
     const photos = await photosFor(id);
     const separateImages = record.image_layout === 'hero_and_gallery';
-    if (photos.length < (separateImages ? 4 : 3) || photos.length > (separateImages ? 7 : 6) || (separateImages && photos.length !== record.image_filenames.length) || photos.some((number, index) => number !== index)) return res.status(400).json({ ok: false, error: separateImages ? 'Please finish uploading your main image and all 3–6 gallery images.' : 'Please finish uploading 3 to 6 photographs, including the lead image.' });
+    if ((separateImages ? photos.length < 1 || photos.length !== record.image_filenames.length : photos.length < 3 || photos.length > 6) || photos.some((number, index) => number !== index)) return res.status(400).json({ ok: false, error: separateImages ? 'Please finish uploading your main image and any selected gallery images.' : 'Please finish uploading 3 to 6 photographs, including the lead image.' });
     const agreement = await acceptCompletedAgreement(record);
     const finalizedAt = record.status === 'submitted' ? record.submitted_at : new Date().toISOString();
     if (agreement) {
