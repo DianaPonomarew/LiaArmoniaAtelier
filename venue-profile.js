@@ -45,7 +45,7 @@
     if (index === 2) {
       if (form.elements.short_description.value.trim().split(/\s+/).filter(Boolean).length > 25) { focusInvalid(form.elements.short_description, 'Please keep your introduction to one sentence and no more than 25 words.'); return false; }
       if (mainImage.files.length !== 1) { focusInvalid(mainImage, 'Please choose one main image for your profile.'); return false; }
-      if (photos.files.length < 3 || photos.files.length > 6) { focusInvalid(photos, 'Please choose 3–6 additional gallery images.'); return false; }
+      if (photos.files.length < 3 || photos.files.length > 6) { focusInvalid(photos, 'Please select 3–6 gallery images. You have selected ' + photos.files.length + '.'); return false; }
       for (const file of imageFiles()) if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) { focusInvalid(photos, 'Please use JPEG, PNG or WebP images up to 20 MB each.'); return false; }
     }
     if (index === 3) {
@@ -120,10 +120,48 @@
     [...photos.files].slice(0, 6).forEach((file, i) => {
       const figure = document.createElement('figure'), img = document.createElement('img'), caption = document.createElement('figcaption');
       const url = URL.createObjectURL(file); previews.push(url); galleryPreviewUrls.push(url); img.src = url; img.alt = 'Gallery photograph ' + (i + 1);
-      caption.textContent = file.name; figure.append(img, caption); gallery.append(figure);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove ' + file.name);
+      remove.addEventListener('click', () => {
+        galleryFiles.splice(i, 1);
+        syncGallery();
+        photos.focus();
+      });
+      caption.textContent = file.name; figure.append(img, caption, remove); gallery.append(figure);
     });
   }
-  mainImage.addEventListener('change', updateImages); photos.addEventListener('change', updateImages);
+  mainImage.addEventListener('change', updateImages); 
+  const galleryFiles = Array.from(photos.files);
+  const hint = document.getElementById('galleryHint');
+  hint.setAttribute('aria-live', 'polite');
+  function syncGallery(messages = []) {
+    const transfer = new DataTransfer();
+    galleryFiles.forEach(file => transfer.items.add(file));
+    photos.files = transfer.files;
+    const count = galleryFiles.length;
+    hint.textContent = [count + ' of 6 selected.',
+      count < 3 ? 'Add at least ' + (3 - count) + ' more.' : '',
+      ...messages].filter(Boolean).join(' ');
+    status.textContent = '';
+    updateImages();
+  }
+  photos.addEventListener('change', () => {
+    const messages = new Set();
+    for (const file of photos.files) {
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) {
+        messages.add('Skipped ' + file.name + ' (JPEG, PNG or WebP up to 20 MB only).');
+      } else if (galleryFiles.some(old => old.name === file.name && old.size === file.size && old.lastModified === file.lastModified)) {
+        messages.add('Already selected: ' + file.name + '.');
+      } else if (galleryFiles.length >= 6) {
+        messages.add('Extra images skipped. Remove a photo to replace it.');
+      } else {
+        galleryFiles.push(file);
+      }
+    }
+    syncGallery(messages);
+  });
   async function jpeg(file) {
     const bitmap = await createImageBitmap(file);
     if (!bitmap.width || !bitmap.height || bitmap.width * bitmap.height > 80000000) { bitmap.close(); throw new Error('One image is too large to process. Please choose a smaller version.'); }
