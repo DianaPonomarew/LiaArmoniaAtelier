@@ -1,0 +1,397 @@
+/* LIA ARMONÍA | Ivory collection. Only the main site uses these rules.
+   The invitation designs and private client areas retain their own styling. */
+@font-face {
+  font-family: "Lia Masthead";
+  src: url("/assets/lia-masthead.woff") format("woff");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  unicode-range: U+0020, U+0041, U+0049, U+004C-004F, U+0052, U+00CD;
+}
+@font-face {
+  font-family: "Lia Arrow";
+  src: url("/assets/lia-masthead.woff") format("woff");
+  font-display: swap;
+  unicode-range: U+2197;
+}
+@font-face {
+  font-family: "Lia Fallback";
+  src:local("Times New Roman"),local("Liberation Serif"),local("Noto Serif"),local("Georgia");
+  size-adjust:70%;
+}
+:root {
+  --lia-porcelain: #f8f2ed;
+  --lia-ivory: #ede3dd;
+  --lia-bone: #e7d9d2;
+  --lia-wine: #41131a;
+  --lia-dark: #311016;
+  --lia-ink: #35181b;
+  --lia-copy: #583f40;
+  --lia-tint: #70474b;
+  --lia-rule: rgb(70 23 30 / 23%);
+  --lia-logotype: "Lia Masthead", "Lia Fallback", serif;
+  --lia-serif: "Cormorant Garamond", "Times New Roman", serif;
+}
+/* Keep the existing templates' variable names so that checkout and form
+   controls stay in sync without touching any event handlers or fields. */
+body[data-lia-palette="studio"],
+body.la4.couture-edit[data-lia-palette] {
+  --paper:var(--lia-porcelain);
+  --cream:var(--lia-porcelain);
+  --ivory:var(--lia-porcelain);
+  --oyster:var(--lia-porcelain);
+  --stone:var(--lia-ivory);
+  --white:#fffaf6;
+  --ink:var(--lia-ink);
+  --wine:var(--lia-wine);
+  --wineDeep:var(--lia-dark);
+  --inkSoft:var(--lia-copy);
+  --muted:var(--lia-copy);
+  --accent:var(--lia-tint);
+  --taupe:var(--lia-tint);
+  --line:var(--lia-rule);
+  --service-line:var(--lia-rule);
+  --service-accent:var(--lia-tint);
+  --inv-paper:var(--lia-porcelain);
+  --inv-ink:var(--lia-ink);
+  --inv-muted:var(--lia-copy);
+  --inv-accent:var(--lia-wine);
+  --inv-line:var(--lia-rule);
+  --ee-espresso:var(--lia-dark);
+  --ee-paper:var(--lia-porcelain);
+  --ee-ivory:var(--lia-porcelain);
+  --ee-stone:var(--lia-ivory);
+  --ee-wine:var(--lia-wine);
+  --ee-text:var(--lia-ink);
+  --ee-oxblood:var(--lia-wine);
+  --ee-taupe:var(--lia-copy);
+  --la-cream:var(--lia-porcelain);
+  --la-wine:var(--lia-wine);
+  --la-wine-deep:var(--lia-dark);
+  --display:var(--lia-serif);
+  --sans:"Lia Arrow","Inter",Arial,sans-serif;
+  accent-color:var(--lia-wine);
+}
+body[data-lia-palette="edition"] {
+  --espresso:#36141c;
+  --espresso-panel:#46212a;
+  --espresso-deep:#290e15;
+  --bordeaux:#702638;
+  --bordeaux-deep:var(--lia-wine);
+  --ivory:var(--lia-porcelain);
+  --paper:var(--espresso);
+  --ink:var(--ivory);
+  --porcelain:var(--espresso);
+  --stone:#d8bdb4;
+  --er-ivory:var(--lia-porcelain);
+  --er-paper:var(--lia-porcelain);
+  --er-espresso:var(--lia-ink);
+  --er-oxblood:var(--lia-wine);
+  --er-quiet:var(--lia-copy);
+}
+body[data-lia-palette] :focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+body[data-lia-palette] [data-holiday] {
+  color:var(--lia-copy)!important;
+  background:var(--lia-porcelain)!important;
+  border-left:1px solid var(--lia-rule);
+}
+body.la4.couture-edit .ce-header {
+  color:var(--lia-wine);
+  background:var(--lia-porcelain);
+  border-bottom:1px solid var(--lia-rule);
+}
+body.la4.couture-edit .ce-header :is(.ce-brand,.ce-nav a,.ce-corner),
+body.la4.couture-edit.ce-home .ce-header :is(.ce-brand,.ce-nav a,.ce-corner,.ce-corner:hover) {
+  color:var(--lia-wine)!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:none;
+}
+body.la4.couture-edit .ce-header .ce-brand {
+  font:400 clamp(29px,2.55vw,37px)/1.14 var(--lia-logotype);
+  font-synthesis:none;
+  letter-spacing:0;
+  white-space:nowrap;
+  justify-self:start;
+  display:inline-block;
+}
+body.la4.couture-edit .ce-header .ce-corner {
+  border:0!important;
+  border-bottom:1px solid var(--lia-rule)!important;
+  background:none!important;
+  padding:10px 0!important;
+}
+body.la4.couture-edit .ce-header .ce-corner:hover { border-bottom-color:currentColor!important; }
+body.la4.couture-edit .ce-header :is(.ce-corner,.ce-nav a) {
+  font-weight:500;
+  letter-spacing:.11em;
+  font-size:11px;
+}
+body.la4.couture-edit .ce-header .ce-nav a { padding-block:12px; }
+body.la4.couture-edit :is(.ce-kicker,.lia-edit-eyebrow,.lia-edit-number,.lia-edit-meta,
+  .ce-soon-points .number,.sa-eyebrow,.lia-eyebrow,.ce-soon-status,.ce-soon-detail p) {
+  color:var(--lia-tint);
+}
+body.la4.couture-edit :is(.ce-intro,.ce-about-copy,.sa-intro,.lia-edit-intro,.ce-soon-copy,
+  .lia-intake-intro,.da-hero-copy,.atelier-booking,.inv-mast) h1 {
+  color:var(--lia-wine);
+  font-family:var(--lia-serif);
+  text-wrap:balance;
+  letter-spacing:-.03em;
+  line-height:1;
+  overflow-wrap:break-word;
+}
+body.la4.couture-edit .ce-inquiry-grid a, body.la4.couture-edit .sa-service summary { color:var(--lia-wine)!important; }
+body.la4.couture-edit .ce-inquiry-grid :is(h2,p),
+body.la4.couture-edit .ce-soon-copy h1 { overflow-wrap:break-word; }
+body.la4.couture-edit .ce-inquiry-grid a:hover .ce-underline,
+body.la4.couture-edit .sa-service summary:hover { color:var(--lia-tint)!important; }
+body.la4.couture-edit .inv-collection { background:var(--lia-ivory); }
+body.la4.couture-edit a:where([href^="/withdrawal"],[href="terms.html"]) { color:inherit; }
+body.la4.couture-edit .ce-footer,
+body.la4.couture-edit.ce-home > footer {
+  background:var(--lia-dark)!important;
+  color:var(--lia-porcelain)!important;
+}
+body.la4.couture-edit .ce-footer a { color:var(--lia-porcelain)!important; }
+body.la4.couture-edit .ce-footer a:hover { text-decoration:underline; text-underline-offset:.25em; }
+body.la4.couture-edit.ce-home > footer { padding-inline:var(--edge)!important; font-family:var(--sans)!important; }
+body.la4.couture-edit .atelier-booking :is(input[type=email],input[name=name]),
+body.la4.couture-edit .lia-intake :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+  background-color:#fffcfa;
+  color:var(--lia-ink);
+  border-color:rgb(70 23 30 / 54%);
+}
+body.la4.couture-edit :is(.ce-section-dark,.ce-venue-partners,.da-dark) .ce-kicker { color:var(--lia-ivory); }
+@media (max-width:950px) {
+  body.la4.couture-edit .ce-header :is(.ce-corner,.ce-nav a) { font-size:10px; letter-spacing:.09em; }
+  body.la4.couture-edit .ce-header { padding-inline:var(--gutter,5vw); }
+}
+@media (max-width:670px) {
+  body.la4.couture-edit .ce-header .ce-brand { font-size:clamp(23px,7vw,32px); }
+  body.la4.couture-edit .ce-header .ce-nav { gap:6px; justify-content:space-between; }
+  body.la4.couture-edit .ce-header :is(.ce-corner,.ce-nav a) { font-size:clamp(9px,2.55vw,11px); letter-spacing:.055em; }
+  body.la4.couture-edit .ce-header { gap:7px; padding-block:12px; min-height:100px; height:auto; }
+  body.la4.couture-edit :is(.ce-intro,.ce-about-copy,.ce-soon-copy,.lia-intake-intro,.da-hero-copy) h1 { font-size:clamp(40px,11vw,62px); }
+  body.la4.couture-edit .ce-inquiry-grid h2 { font-size:clamp(32px,9vw,44px); }
+  body.la4.couture-edit form :is(input:not([type=checkbox],[type=radio]),select,textarea) { font-size:16px; }
+}
+/* Home. Keep the existing header, copy, booking links and lower navigation.
+   The square photograph sits on its intrinsic aspect ratio on every device. */
+body.la4.couture-edit.ce-home .ce-header { border:0; }
+body.la4.couture-edit.ce-home .ce-hero {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:max(710px,100svh);
+  height:auto;
+  max-height:none;
+  background:var(--lia-ivory);
+  color:var(--lia-wine);
+}
+body.la4.couture-edit.ce-home .ce-light,
+body.la4.couture-edit.ce-home .ce-hero::before,
+body.la4.couture-edit.ce-home .ce-hero-photo::after { display:none; }
+body.la4.couture-edit.ce-home .ce-hero-photo {
+  position:absolute;
+  inset:auto 0 42px auto;
+  width:min(51vw,calc(100svh - 42px),850px);
+  aspect-ratio:1;
+  overflow:visible;
+  z-index:-1;
+  pointer-events:none;
+}
+body.la4.couture-edit.ce-home .ce-hero-photo img {
+  display:block;
+  position:static;
+  width:100%;
+  height:auto;
+  filter:none;
+  object-fit:contain;
+  mask-image:linear-gradient(to right,transparent,#000 15%),
+             linear-gradient(transparent,#000 15%,#000 90%,transparent 100%);
+  mask-composite:intersect;
+  -webkit-mask-composite:source-in;
+}
+body.la4.couture-edit.ce-home .ce-hero-inner {
+  height:auto;
+  flex:1;
+  padding:125px var(--gutter) 50px;
+  max-width:var(--shell);
+}
+body.la4.couture-edit.ce-home .ce-hero-copy { width:min(52%,610px); }
+body.la4.couture-edit.ce-home .ce-hero-copy .ce-kicker {
+  color:var(--lia-tint);
+  font-size:clamp(10px,.8vw,12px);
+  line-height:1.55;
+  letter-spacing:.16em;
+  margin:0 0 22px;
+  max-width:none;
+}
+body.la4.couture-edit.ce-home .ce-hero h1 {
+  font:400 clamp(72px,8.35vw,122px)/.93 var(--lia-serif);
+  color:var(--lia-wine);
+  margin:0 0 24px;
+  letter-spacing:-.048em;
+}
+body.la4.couture-edit.ce-home .ce-hero h1 em { font:inherit; }
+body.la4.couture-edit.ce-home .ce-hero p.ce-deck {
+  color:var(--lia-copy);
+  font-size:clamp(15px,1.15vw,17px);
+  letter-spacing:0;
+  line-height:1.65;
+  max-width:47ch;
+  margin:0 0 28px;
+  text-wrap:pretty;
+}
+body.la4.couture-edit.ce-home .ce-hero-ctas { gap:12px 26px; }
+body.la4.couture-edit.ce-home .ce-btn,
+body.la4.couture-edit.ce-home .ce-consultation-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  color:var(--lia-wine)!important;
+  font:500 11px/1.35 var(--sans);
+  letter-spacing:.075em;
+  min-height:46px;
+  transition:background-color .2s,color .2s;
+}
+body.la4.couture-edit.ce-home .ce-btn {
+  background:var(--lia-wine);
+  padding:16px 21px;
+  color:var(--lia-porcelain)!important;
+}
+body.la4.couture-edit.ce-home .ce-btn:hover { background:#632933; }
+body.la4.couture-edit.ce-home .ce-consultation-link:hover { border-bottom-color:transparent; }
+body.la4.couture-edit.ce-home .ce-consultation-note {
+  margin:13px 0 0;
+  color:var(--lia-copy);
+  font-size:13px;
+  max-width:50ch;
+  line-height:1.5;
+}
+body.la4.couture-edit.ce-home .ce-footbar {
+  position:static;
+  margin:0 var(--edge);
+  padding:17px 0 20px;
+  border-top:1px solid var(--lia-rule);
+}
+body.la4.couture-edit.ce-home .ce-footbar a { color:var(--lia-wine)!important; line-height:1.5; }
+body.la4.couture-edit.ce-home .atelier-expertise { padding-inline:var(--gutter); border:0; }
+@media (max-width:950px) {
+  body.la4.couture-edit.ce-home .ce-hero-inner { padding-block:138px 48px; }
+  body.la4.couture-edit.ce-home .ce-hero-copy { width:55%; }
+  body.la4.couture-edit.ce-home .ce-hero-ctas { flex-direction:column; align-items:start; }
+  body.la4.couture-edit.ce-home .ce-hero-photo { width:53vw; bottom:15%; }
+}
+@media (max-width:760px) {
+  body.la4.couture-edit.ce-home .ce-header {
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr auto;
+    grid-template-rows:auto auto;
+    gap:10px 4vw;
+    height:auto;
+    padding:clamp(24px,6.6vw,36px) 5vw 0;
+    background:var(--lia-ivory)!important;
+  }
+  body.la4.couture-edit.ce-home .ce-header .ce-brand {
+    grid-area:1/1/2/-1;
+    justify-self:center;
+    font-size:min(16.85vw,98px);
+    max-width:90vw;
+    white-space:normal;
+    text-align:center;
+    line-height:1.16;
+    margin-top:.08em;
+  }
+  body.la4.couture-edit.ce-home .ce-header .ce-nav {
+    grid-area:2/1/3/2;
+    justify-content:space-between;
+    gap:0;
+  }
+  body.la4.couture-edit.ce-home .ce-header .ce-corner { grid-area:2/2; align-self:center; padding:6px 0!important; }
+  body.la4.couture-edit.ce-home .ce-header :is(.ce-corner,.ce-nav a) { font-size:clamp(8.5px,2.52vw,11px); letter-spacing:.045em; }
+  body.la4.couture-edit.ce-home .ce-hero { min-height:0; }
+
+
+  body.la4.couture-edit.ce-home .ce-hero-copy .ce-kicker { margin:0 auto 15px; font-size:clamp(9px,2.5vw,11px); letter-spacing:.105em; text-wrap:balance; }
+  body.la4.couture-edit.ce-home .ce-hero h1 { font-size:clamp(55px,15vw,90px); line-height:.94; margin:0; }
+  /* The same photo flows after the headline on narrow screens. */
+  body.la4.couture-edit.ce-home .ce-hero { padding:clamp(28px,4.6svh,52px) 5vw 0; align-items:center; text-align:center; }
+  body.la4.couture-edit.ce-home :is(.ce-hero-inner,.ce-hero-copy) { display:contents; }
+  body.la4.couture-edit.ce-home .ce-hero-photo {
+    position:static;
+    order:1;
+    flex-shrink:0;
+    align-self:flex-end;
+    margin:-16px -5vw -16px 0;
+    width:min(96vw,48svh,535px);
+  }
+  body.la4.couture-edit.ce-home .ce-hero :is(.ce-deck,.ce-hero-ctas,.ce-consultation-note,.ce-footbar) { order:2; }
+  body.la4.couture-edit.ce-home .ce-hero p.ce-deck { margin:0 auto 18px; max-width:36ch; text-wrap:balance; font-size:clamp(14px,3.8vw,16px); line-height:1.52; }
+
+  body.la4.couture-edit.ce-home .ce-hero-ctas { align-items:center; gap:4px; }
+  body.la4.couture-edit.ce-home .ce-consultation-note { margin:6px auto 0; font-size:12px; max-width:35ch; }
+  body.la4.couture-edit.ce-home .ce-footbar { margin:24px 0 0; width:100%; gap:12px; flex-wrap:wrap; justify-content:space-between; }
+  body.la4.couture-edit.ce-home .ce-footbar a { font-size:clamp(8px,2.1vw,10px); letter-spacing:.035em; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-lia-palette] :is(.ce-btn,.ce-underline,.ce-story-photo img,.ce-nav a::after) { transition:none; }
+}
+
+body.la4.couture-edit .ce-header :is(.ce-corner,.ce-nav a),
+body.la4.couture-edit.ce-home .ce-footbar a,
+body.la4.couture-edit .ce-underline span {
+  font-family:var(--sans);
+  font-variant-emoji:text;
+}
+body.la4.couture-edit.ce-home .ce-footbar a { display:inline-block; padding-block:6px; }
+
+@media (max-width:375px) {
+  body.legal-page .legal-hero h1,
+  body.thanks-page main h1,
+  body[data-lia-palette=studio] .hero h1,
+  body[data-lia-palette=studio] .collection-body h2 { font-size:clamp(34px,12vw,44px)!important; }
+  body.thanks-page main > *, body.design-edition-page .edition-access-panel > * { min-width:0; overflow-wrap:anywhere; }
+  body.design-edition-page .edition-access-panel { grid-template-columns:minmax(0,1fr); }
+  body.la4.earth-site .la4-collab-form { grid-template-columns:minmax(0,1fr); }
+  body.la4.earth-site .la4-collab-form :is(select,input,textarea,label,button) { max-width:100%; min-width:0; }
+}
+/* Small print and status labels on light backgrounds. */
+body[data-lia-palette=edition]:not([class]) .gallery-nav .brand b { color:var(--lia-wine)!important; -webkit-text-fill-color:var(--lia-wine)!important; }
+body.la4.couture-edit .da-film .scene-info > span,
+body.la4.couture-edit .da-film .order .note,
+body.la4.couture-edit.da-brief-body .venue-brief .eyebrow,
+body[data-lia-palette=studio] :is(.disclosure,.disclaimer,.step-label),
+body[data-lia-palette=studio] .step-nav li:not([aria-current]),
+body[data-lia-palette=studio] :is([data-key=s1sub],[data-key=stat1b],[data-key=stat2b],[data-key=stat3b],
+  [data-key=portalN],[data-key=portalNote],[data-key=s3n],[data-key=s4small]) { color:var(--lia-copy); }
+@media (max-width:400px) {
+  body.design-edition-page .edition-cta-row { flex-wrap:wrap; min-width:0; max-width:100%; }
+  body.design-edition-page .edition-cta-row .edition-secondary-link { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+}
+/* The earlier client-care template predates the shared colour variables. */
+body.visual-atelier.legal-page[data-lia-palette],
+body.visual-atelier.legal-page[data-lia-palette] :is(main,.legal-shell,.legal-hero,.legal-aside,.legal-copy,main section),
+body[data-lia-palette=edition]:not([class]) {
+  background:var(--lia-porcelain)!important;
+  color:var(--lia-ink)!important;
+}
+body.visual-atelier.legal-page[data-lia-palette] main :is(h1,h2,h3,p,a,b,li,label,section,small,strong,pre,.eyebrow),
+body.visual-atelier.legal-page[data-lia-palette] :is(.gallery-nav,.gallery-nav .navlinks,.gallery-nav .brand,.gallery-nav a,.gallery-nav span,.gallery-nav b) {
+  color:var(--lia-ink)!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:none;
+  border-color:var(--lia-rule)!important;
+}
+body.visual-atelier.legal-page[data-lia-palette] :is(.gallery-nav,.gallery-nav .navlinks) {
+  background:var(--lia-ivory)!important;
+}
+body.visual-atelier.legal-page[data-lia-palette] main { line-height:1.75; overflow-wrap:anywhere; }
+body.visual-atelier.legal-page[data-lia-palette] main a { text-decoration:underline; text-underline-offset:.18em; }
+body.visual-atelier.legal-page[data-lia-palette] main button { color:var(--lia-porcelain)!important; background:var(--lia-wine)!important; }
+body.visual-atelier.legal-page[data-lia-palette] main :is(input,textarea) { color:var(--lia-ink)!important; background:white!important; }
+body.visual-atelier.legal-page[data-lia-palette] footer { color:var(--lia-ivory)!important; background:var(--lia-dark)!important; }
+body.editorial-refresh[data-lia-palette] details summary p { color:var(--lia-ivory)!important; }
+body.editorial-refresh[data-lia-palette] .er-menu { background:var(--lia-ivory)!important; }
