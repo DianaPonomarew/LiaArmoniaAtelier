@@ -2,12 +2,11 @@ import {evidence} from './_evidence.js';
 import {FILM_VERSION,saveFilmConsent} from './_cinematic-legal.js';
 import withdrawalHandler from './_withdrawal.js';
 import { prepareConsultation } from './_consultation-order.js';
-import { VERSION } from './_consultation-legal.js';
+import { consultation } from './_consultation-legal.js';
 import { getSiteUrl, readJsonBody, sendJson, stripeRequest } from './_design-edition-stripe.js';
 
 // Server-owned prices; clients cannot supply the amount or a Stripe price ID.
 const COLLECTION_FILM_CENTS = 14900;
-const CONSULTATION_CENTS = 12900;
 const clean = (value, limit) => String(value || '').trim().slice(0, limit);
 const validEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -82,6 +81,8 @@ export async function cinematicCheckoutHandler(req, res) {
 export async function consultationCheckoutHandler(req,res){
   try {
     const payload = await readJsonBody(req);
+    const offer = consultation(payload.product);
+    if (!offer) return sendJson(res,400,{error:"Choose a consultation."});
     const name = clean(payload.name,120);
     const email = clean(payload.email,200).toLowerCase();
     if (name.length < 2 || !validEmail(email) || payload.accepted !== true) return sendJson(res,400,{error:'Please enter your name and email and accept the consultation terms.'});
@@ -92,28 +93,29 @@ export async function consultationCheckoutHandler(req,res){
       mode:'payment',
       'managed_payments[enabled]':'false',
       'line_items[0][price_data][currency]':'usd',
-      'line_items[0][price_data][unit_amount]':String(CONSULTATION_CENTS),
-      'line_items[0][price_data][product_data][name]':'Private Wedding Consultation & Curated Introductions — 30 minutes + written summary',
-      'custom_text[submit][message]':order.earlyStart?'New calls: 28–30 Dec 2026, then regular days from 2 Jan 2027, subject to availability. USD 129 one-time payment. Appointment arranged after confirmation. Early performance requested.':'New calls: 28–30 Dec 2026, then regular days from 2 Jan 2027, subject to availability. USD 129 one-time payment. Performance after the statutory withdrawal period; appointment arranged by email.',
+      'line_items[0][price_data][unit_amount]':String(offer.amount),
+      'line_items[0][price_data][product_data][name]':offer.description,
+      'custom_text[submit][message]':`USD ${offer.amount/100} one-time payment. We arrange your call by email after payment, subject to availability. ${order.earlyStart?'Early start requested.':'Service begins after the statutory withdrawal period.'}`,
+      'payment_method_types[0]':'card',
       'line_items[0][quantity]':'1',
       customer_email:email,
       customer_creation:'always',
-      success_url:site+'/consultation-confirmation.html',
-      cancel_url:`${site}/consultation.html`,
-      'metadata[product]':'wedding_planning_consultation',
+      success_url:site+'/'+offer.page+'-confirmation.html',
+      cancel_url:`${site}/${offer.page}.html`,
+      'metadata[product]':offer.product,
       'metadata[name]':name,
-      'metadata[terms_version]':VERSION,
+      'metadata[terms_version]':order.version,
       'metadata[consent_id]':order.id,
       'metadata[consent_hash]':order.hash,
       'payment_intent_data[metadata][consent_id]':order.id,
-      'payment_intent_data[metadata][terms_version]':VERSION,
-      'payment_intent_data[metadata][product]':'wedding_planning_consultation'
+      'payment_intent_data[metadata][terms_version]':order.version,
+      'payment_intent_data[metadata][product]':offer.product
     });
     const session = await stripeRequest('/v1/checkout/sessions',{method:'POST',body:params,idempotencyKey:'lia-'+order.id});
     if(!session?.url || !session.id) throw Error('Checkout could not be opened.');
     return sendJson(res,200,{url:session.url});
   } catch(error) {
-    return sendJson(res,error.statusCode || 500,{error:error.statusCode===503?'Payments are temporarily unavailable. Please contact the atelier.':error.message || 'Checkout could not be opened.'});
+    return sendJson(res,error.statusCode || 500,{error:error.statusCode===503?'Payments are temporarily unavailable. Please contact the atelier.':'Checkout could not be opened. Please try again or email atelier@liaarmonia.com.'});
   }
 }
 
@@ -122,7 +124,9 @@ export default async function handler(req,res){
   if (req.query?.action==='withdrawal') return withdrawalHandler(req,res);
   if (req.method!=='POST') {res.setHeader('Allow','POST');return sendJson(res,405,{error:'Method not allowed.'})}
   if (req.body?.product==='cinematic_save_the_date') return cinematicCheckoutHandler(req,res);
-  if (req.body?.product==='wedding_planning_consultation') return consultationCheckoutHandler(req,res);
-  if (req.body?.product==='private_design_consultation') return sendJson(res,400,{error:'Design and digital service conversations are complimentary. Please use the service calendar on our Services page.'});
+  if (consultation(req.body?.product)) return consultationCheckoutHandler(req,res);
+  if (req.body?.termsVersion || /consultation/i.test(String(req.body?.product||''))) {
+    return sendJson(res,400,{error:'Please select a current offer from Services.'});
+  }
   return sendJson(res,200,{url:'https://buy.stripe.com/28E5kFbcwbBZ9lB0fNgfu06'});
 }
