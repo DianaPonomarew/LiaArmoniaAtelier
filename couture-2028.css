@@ -269,3 +269,11 @@ body[data-house=collection] main .inquiry-call a {
   display:inline-flex;align-items:center;min-height:44px;font-family:'Lia Arrow',var(--grotesk)!important;
 }
 body[data-house=collection] main .atelier-call-link a {display:inline-block;min-height:44px;padding-block:10px}
+/* Upload and save feedback must also be readable between form submissions. */
+body[data-house] #brief :is(.status,.file-status,.file-name),
+body[data-house] .venue-brief .summary dt {color:var(--ink-secondary)!important;overflow-wrap:anywhere}
+body[data-house] #brief :is(.drop,.file-row,.drop.drag) {background:var(--bg-elevated)!important;color:var(--ink-primary)!important}
+body[data-house] #brief :is(.file-row a,.drop button,.file-row button) {display:inline-flex;align-items:center;color:var(--ink-primary)!important;border-color:var(--ink-tertiary)!important;min-height:44px}
+body[data-house] #brief .drop.drag {outline:1px solid var(--ink-primary)}
+body[data-house] #brief .submit {background:var(--ink-primary)!important;color:var(--bg-atelier)!important}
+body[data-house] main a[href^="https://"][href*="/legal/privacy-policy"] {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
