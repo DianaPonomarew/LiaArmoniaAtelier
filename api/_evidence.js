@@ -33,7 +33,7 @@ export async function evidence(req,res){
   if(!/^cs_live_[A-Za-z0-9]{8,200}$/.test(id))return sendJson(res,400,{error:'Use a Stripe payment or live Checkout session reference.'});
   const s=await stripeRequest('/v1/checkout/sessions/'+id);
   const m=s.metadata||{};
-  if(s.id!==id||s.livemode!==true||(!m.lia_installment_id&&!m.commitment_version&&!['wedding_planning_consultation','cinematic_save_the_date','design_edition_01','wedding_venue_visualization'].includes(m.product)))return sendJson(res,404,{error:'No supported atelier order found.'});
+  if(s.id!==id||s.livemode!==true||(!m.lia_installment_id&&!m.commitment_version&&!['wedding_planning_consultation','private_design_consultation','cinematic_save_the_date','design_edition_01','wedding_venue_visualization'].includes(m.product)))return sendJson(res,404,{error:'No supported atelier order found.'});
   if(reference!==id&&s.payment_intent!==reference)return sendJson(res,409,{error:'Payment reference mismatch.'});
   const order={exportedAt:new Date().toISOString(),reference:id,payment:s.payment_intent,amountMinor:s.amount_total,
    currency:s.currency,status:s.payment_status,checkoutCreated:s.created,product:m.product,termsVersion:m.terms_version||m.commitment_version,

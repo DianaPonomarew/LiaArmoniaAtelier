@@ -1,4 +1,5 @@
 import {confirmLink} from './_direct.js';
+import { DESIGN, PLANNING } from './_consultation-legal.js';
 import { confirmConsultation } from './_consultation-order.js';
 import { DESIGN_EDITION, readRawBody, sendJson, verifyStripeSignature } from './_design-edition-stripe.js';
 import { put } from '@vercel/blob';
@@ -67,7 +68,7 @@ export default async function handler(req, res) {
         }
       }
       const session = event.data?.object;
-      if (session?.payment_status === 'paid' && session?.metadata?.product === 'wedding_planning_consultation') {
+      if (session?.payment_status === 'paid' && [PLANNING, DESIGN].includes(session?.metadata?.product)) {
         await confirmConsultation(session);
       }
       const isPaidEdition = session?.payment_status === 'paid'
