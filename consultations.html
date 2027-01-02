@@ -1,21 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eee4de"><title>Consultations — LIA ARMONÍA</title>
+<meta name="theme-color" content="#F7F5F2"><title>Consultations — LIA ARMONÍA</title>
 <meta name="description" content="Choose a wedding design consultation for $39, a wedding planning consultation for $129 or a complimentary partnership call. All prices in USD.">
-<link rel="icon" href="assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lia-couture-edit.css?v=20261104e"><link rel="stylesheet" href="lia-precision-v10.css?v=20261104a"><link rel="stylesheet" href="lia-final-touches-v11.css?v=20261104b"><link rel="stylesheet" href="lia-commissions.css?v=20261124compact">
-<link rel="preload" href="/assets/lia-masthead.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/lia-ivory.css?v=20270102"><link rel="stylesheet" href="/atelier-2027.css?v=2"></head><body data-lia-palette="atelier" class="la4 couture-edit directory-page"><header class="ce-header"><a class="ce-brand" href="index.html">LIA ARMONÍA</a><nav class="ce-nav" aria-label="Primary navigation"><a href="services.html">Services</a><a href="about.html">About Us</a><a href="trends.html">The Edit</a><a href="venue-collection.html">Venues</a></nav><a class="ce-corner" href="inquiries.html">Inquiries</a></header>
+<link rel="icon" href="assets/favicon.png">
+
+
+<link rel="preload" href="/assets/lia-masthead.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/couture-2028.css?v=1">
+<script defer src="/couture-2028.js?v=1"></script>
+</head><body data-house="core"><header id="site-head">
+ <a class="wordmark" href="index.html">LIA ARMONÍA</a>
+ <button type="button" class="menu-trigger" aria-expanded="false" aria-controls="house-menu" hidden>Menu</button>
+ <nav id="house-menu" aria-label="Main"><a href="services.html">Services</a> <a href="/about">About Us</a> <a href="trends.html">The Edit</a> <a href="venue-collection.html">Venues</a> <a href="/partners">Become a Partner</a> <a href="inquiries.html">Inquiries</a></nav>
+ <div class="exchange" role="group" aria-label="Display currency" hidden>
+    <button type="button" data-currency="USD" aria-pressed="true">USD</button><span aria-hidden="true">/</span><button type="button" data-currency="EUR" aria-pressed="false">EUR</button>
+    <span data-exchange-status role="status"></span>
+  </div>
+</header>
 <main id="main" class="consult-directory">
  <section class="call-index" aria-labelledby="choose-call">
   <h1 id="choose-call">Consultations</h1>
-  <div class="call-list">
+  <p data-fx-note hidden>EUR amounts are approximate. Final payment is processed in USD.</p><div class="call-list">
   <a id="service-conversation" class="call-choice" href="design-consultation.html">
-   <span class="choice-name">Wedding Design</span><span class="choice-price">$39</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false"><path d="M3 21 21 3M5 3h16v16"/></svg>
+   <span class="choice-name">Wedding Design</span><span class="choice-price"><span data-usd="39">$39</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false"><path d="M3 21 21 3M5 3h16v16"/></svg>
    <span class="choice-note">Layout, colour and materials for your venue.</span>
   </a>
   <a id="venue-planner-matching" class="call-choice" href="consultation.html">
-   <span class="choice-name">Wedding Planning</span><span class="choice-price">$129</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false"><path d="M3 21 21 3M5 3h16v16"/></svg>
+   <span class="choice-name">Wedding Planning</span><span class="choice-price"><span data-usd="129">$129</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false"><path d="M3 21 21 3M5 3h16v16"/></svg>
    <span class="choice-note">Priorities, a written summary and local introductions where available.</span>
   </a>
   <a id="partnership-call" class="call-choice" href="https://cal.com/lia-armonia-tudgeb/partnership-call?notes=Partnership+Call">
@@ -23,9 +35,22 @@
    <span class="choice-note">For planners, venues and creative partners.</span>
   </a>
   </div>
-  <p class="fee-unit">Prices in USD</p>
+  <noscript><p class="fee-unit">Prices in USD</p></noscript>
   <p class="quiet-inquiry">Have a question? <a href="inquiries.html">Write to the atelier</a></p>
  </section>
 </main>
-<footer class="ce-footer"><span>© LIA ARMONÍA · Worldwide</span><nav aria-label="Footer"><a href="services.html">Services</a><a href="mailto:atelier@liaarmonia.com">Email</a></nav></footer>
+<footer id="site-foot">
+ <div class="foot-top"><a href="mailto:atelier@liaarmonia.com">atelier@liaarmonia.com</a>
+ <a href="https://www.instagram.com/lia_armonia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+ <div class="exchange" role="group" aria-label="Display currency" hidden>
+    <button type="button" data-currency="USD" aria-pressed="true">USD</button><span aria-hidden="true">/</span><button type="button" data-currency="EUR" aria-pressed="false">EUR</button>
+    <span data-exchange-status role="status"></span>
+  </div></div>
+ <nav aria-label="Client care and legal">
+  <a href="contact.html">Contact</a><a href="consultations.html">Consultations</a>
+  <a href="legal-notice.html">Legal notice / Impressum</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  <a href="legal-center.html">Client Care &amp; Legal</a>
+  <a href="withdrawal.html">Withdraw from contract / Vertrag widerrufen</a>
+ </nav>
+</footer>
 </body></html>

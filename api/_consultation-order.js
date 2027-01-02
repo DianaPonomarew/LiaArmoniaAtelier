@@ -19,7 +19,9 @@ export async function confirmConsultation(session){
  const offer=consultation(session?.metadata?.product);
  if(!offer)return false;
  const version=session.metadata.terms_version;
- const legacy=offer.product===PLANNING && version==='2026-12-07-v3';
+ // Complete in-flight sessions against their own immutable consent records.
+ const legacy=(offer.product===PLANNING && ['2026-12-07-v3','2027-01-02-v4'].includes(version)) ||
+   (offer.product===DESIGN && version==='2027-01-02-design-v1');
  if(!legacy && version!==offer.version)throw Error('Consultation version mismatch');
  if(session.payment_status!=='paid'||session.amount_total!==offer.amount||session.currency!=='usd')throw Error('Consultation payment mismatch');
  const id=session.metadata.consent_id;if(!/^[a-f0-9-]{36}$/i.test(id||''))throw Error('Missing consent identifier');
