@@ -5,15 +5,16 @@
 <link rel="icon" href="assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lia-couture-edit.css?v=20261104e"><link rel="stylesheet" href="lia-precision-v10.css?v=20261104a"><link rel="stylesheet" href="lia-final-touches-v11.css?v=20261104b"><link rel="stylesheet" href="lia-commissions.css?v=20261124compact">
-<link rel="preload" href="/assets/lia-masthead.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/lia-ivory.css?v=20270102"><link rel="stylesheet" href="/atelier-2027.css?v=1"></head><body data-lia-palette="atelier" class="la4 couture-edit"><header class="ce-header"><a class="ce-brand" href="index.html">LIA ARMONÍA</a><nav class="ce-nav" aria-label="Primary navigation"><a href="services.html">Services</a><a href="about.html">About Us</a><a href="trends.html">The Edit</a><a href="venue-collection.html">Venues</a></nav><a class="ce-corner" href="inquiries.html">Inquiries</a></header>
-<main id="main" class="atelier-booking">
-<p class="ce-kicker">Private Wedding Consultation &amp; Curated Introductions</p>
-<h1>Wedding <em>planning.</em></h1>
-<p class="call-fee">30 minutes · US$129</p>
-<p>Discuss your destination, budget and priorities with Diana. You’ll receive a tailored assessment, a personalised written wedding summary and introductions to suitable local professionals where available.</p>
-<p>The full US$129 is credited towards a subsequent LIA ARMONÍA wedding design booking. We arrange your appointment by email after payment, subject to availability.</p>
-<p>Looking for advice on the space, layout or palette? <a href="design-consultation.html">Book a design consultation · 30 minutes · US$39</a>.</p>
-<form method="post" id="consultation-form" data-offer="wedding_planning_consultation" data-version="2027-01-02-v4"><aside data-holiday style="max-width:54rem;margin:1.4rem auto;padding:1rem 5%;font:normal 14px/1.6 Georgia,serif;color:#432e2b;background:#f8f4ef"><strong>Studio hours</strong> · Regular calls have resumed. For new commissions, production and delivery periods begin no earlier than 3 January 2027 (Berlin time), once payment, materials and permissions are in place. Existing dates remain unchanged.</aside><script>if(Date.now()>=Date.parse("2027-01-03T00:00:00+01:00"))document.currentScript.previousElementSibling.remove()</script><p><a style="text-decoration:underline" href="/withdrawal.html">Withdraw from contract / Vertrag widerrufen</a></p><label for="consult-name">Your name<input id="consult-name" name="name" autocomplete="name" required maxlength="120"></label><label for="consult-email">Email address<input id="consult-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+<link rel="preload" href="/assets/lia-masthead.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/lia-ivory.css?v=20270102"><link rel="stylesheet" href="/atelier-2027.css?v=2"></head><body data-lia-palette="atelier" class="la4 couture-edit"><header class="ce-header"><a class="ce-brand" href="index.html">LIA ARMONÍA</a><nav class="ce-nav" aria-label="Primary navigation"><a href="services.html">Services</a><a href="about.html">About Us</a><a href="trends.html">The Edit</a><a href="venue-collection.html">Venues</a></nav><a class="ce-corner" href="inquiries.html">Inquiries</a></header>
+<main id="main" class="atelier-booking private-call">
+ <div class="call-intro">
+  <a class="call-back" href="consultations.html"><span aria-hidden="true">←</span> All consultations</a>
+  <div class="fee-title"><h1>Wedding Planning</h1><p class="call-fee">$129</p></div>
+  <p>Set priorities with Diana. Includes a written summary and local introductions where available.</p><p class="credit-note">The full $129 goes towards a future LIA ARMONÍA wedding design booking.</p>
+  <p class="call-schedule">We’ll arrange your time by email after payment.</p>
+ </div>
+<form method="post" id="consultation-form" data-offer="wedding_planning_consultation" data-version="2027-01-02-v4"><h2>Your details</h2>
+<label for="consult-name">Your name<input id="consult-name" name="name" autocomplete="name" required maxlength="120"></label><label for="consult-email">Email address<input id="consult-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
 <p>We may receive a referral commission from independent wedding professionals if you choose to book with them. We will disclose the relationship before an identifying introduction. You remain free to choose any provider.</p>
 <label class="atelier-consent"><input type="checkbox" name="accepted" required><span>I agree to the <a href="consultation-terms.html" target="_blank" rel="noopener">consultation booking conditions and withdrawal information</a> for this USD 129 service.</span></label>
 <label class="atelier-consent"><input type="checkbox" name="privacyAcknowledged" required><span>I acknowledge the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
@@ -21,7 +22,10 @@
 <label class="atelier-consent"><input type="radio" name="startChoice" value="later" required><span>Begin after the statutory withdrawal period.</span></label>
 <label class="atelier-consent"><input type="radio" name="startChoice" value="early" required><span>I expressly request and consent to the agreed consultation services beginning before the statutory withdrawal period expires.</span></label>
 <label class="atelier-consent" id="loss-row" hidden><input type="checkbox" name="lossAcknowledged" disabled><span>I acknowledge that my statutory withdrawal right expires upon full performance of the agreed service if the statutory requirements are met.</span></label></fieldset>
-<button type="submit" disabled class="sa-button" id="consult-submit">Continue to secure payment · US$129</button><noscript>To book without JavaScript, email <a href="mailto:atelier@liaarmonia.com">the atelier</a>.</noscript><p id="consult-status" role="status" aria-live="polite"></p></form>
-<p>Already paid? Please reply to your booking confirmation or contact <a href="mailto:atelier@liaarmonia.com">the studio</a> to arrange your appointment without another payment.</p><p>For a project quote or digital commission, <a href="inquiries.html">send a free inquiry</a>.</p><p><a href="withdrawal.html">Withdraw from contract here</a> · <a href="legal-center.html">Client Care & Legal</a></p></main>
+<button type="submit" disabled class="sa-button" id="consult-submit">Continue to payment · US$129</button><noscript>To book without JavaScript, email <a href="mailto:atelier@liaarmonia.com">the atelier</a>.</noscript><p id="consult-status" role="status" aria-live="polite"></p></form>
+<div class="call-care">
+ <p>Already paid? <a href="mailto:atelier@liaarmonia.com">Contact the studio</a> to arrange your call.</p>
+ <p><a href="inquiries.html">Free inquiries</a> · <a href="withdrawal.html">Withdraw from contract</a> · <a href="legal-center.html">Client care</a></p>
+</div></main>
 <footer class="ce-footer"><span>© LIA ARMONÍA · Worldwide</span><nav aria-label="Footer"><a href="services.html">Services</a><a href="mailto:atelier@liaarmonia.com">Email</a></nav></footer>
 <script src="/consultation-booking.js?v=1"></script></body></html>

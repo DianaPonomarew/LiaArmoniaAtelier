@@ -1,16 +1,4 @@
 /* Consultation and studio typography. Keep the existing masthead, palette and photography. */
-body.la4.couture-edit.ce-home .ce-hero-ctas { align-items:flex-start; flex-direction:column; gap:5px; }
-body.la4.couture-edit.ce-home .consult-action .ce-consultation-note {
-  font:400 13px/1.5 var(--sans); letter-spacing:0; text-transform:none; margin:11px 0 0;
-  max-width:none; text-wrap:balance;
-}
-body.la4.couture-edit.ce-home .ce-hero .ce-consultation-link {
-  min-height:40px; padding:7px 0; border:0; text-decoration:underline;
-  text-decoration-color:var(--lia-rule); text-underline-offset:6px;
-}
-body.la4.couture-edit.ce-home .ce-hero .ce-consultation-link:hover { text-decoration-color:currentColor; }
-body.la4.couture-edit.ce-home .ce-btn { font-size:12px; }
-body.la4.couture-edit.ce-home .ce-hero p.ce-deck { max-width:42ch; text-wrap:balance; }
 .atelier-links { display:flex; flex-wrap:wrap; gap:16px 27px; align-items:start; }
 .atelier-links .ce-underline, .place-inquiry .ce-underline { font:500 11px/1.55 var(--sans); letter-spacing:.075em; }
 .place-inquiry { margin:20px 0 0; }
@@ -38,7 +26,7 @@ body.la4.couture-edit.ce-services .sa-service summary { min-height:80px; }
 .founder-name .ce-kicker, .studio-story .ce-kicker, .studio-invite .ce-kicker {
   margin:0 0 1.6em; font:500 11px/1.6 var(--sans); letter-spacing:.13em; text-transform:uppercase;
 }
-.founder-name h1, .founder-perspective h2, .studio-story h2, .studio-invite a {
+.founder-name h1, .founder-perspective h2, .studio-story h2 {
   font:400 clamp(60px,8.85vw,132px)/.91 var(--lia-serif);
   margin:0; letter-spacing:-.05em; color:var(--lia-wine);
 }
@@ -47,7 +35,7 @@ body.la4.couture-edit.ce-services .sa-service summary { min-height:80px; }
 .founder-portrait img { display:block; width:100%; height:auto; }
 .founder-perspective { grid-area:voice; align-self:start; }
 .founder-perspective h2 { font-size:clamp(31px,3.3vw,48px); line-height:1.1; letter-spacing:-.03em; }
-.founder-perspective p,.studio-story p:not(.ce-kicker),.design-call .call-intro p:not(.ce-kicker,.call-fee) {
+.founder-perspective p,.studio-story p:not(.ce-kicker) {
   max-width:49ch; font:400 clamp(15px,1.14vw,17px)/1.75 var(--sans); color:var(--lia-copy); margin:1em 0 0; text-wrap:pretty;
 }
 .studio-story {
@@ -58,8 +46,6 @@ body.la4.couture-edit.ce-services .sa-service summary { min-height:80px; }
 .studio-story p:first-child { margin-top:0; }
 .studio-story .atelier-links { margin:32px 0 0; }
 .studio-invite { text-align:center; padding:clamp(48px,7vw,100px) 6vw; background:var(--lia-ivory); }
-.studio-invite a { display:inline-block; font:400 clamp(28px,5.6vw,76px)/1.15 var(--lia-serif); letter-spacing:-.035em; border-bottom:1px solid var(--lia-rule); }
-.studio-invite a:hover { border-color:currentColor; }
 .atelier-booking :is(form,label,fieldset,input,button,.call-intro) { min-width:0; }
 body.la4.couture-edit .atelier-booking .atelier-consent[hidden] { display:none; }
 body.la4.couture-edit .atelier-booking .atelier-consent input {
@@ -69,40 +55,12 @@ body.la4.couture-edit .atelier-booking .atelier-consent span { flex:1; }
 .atelier-booking fieldset { display:grid; gap:14px; margin:0; padding:18px; border:1px solid var(--lia-rule); }
 .atelier-booking fieldset legend { font:500 16px/1.3 var(--sans); padding:0 5px; }
 .atelier-booking form p { margin:0; font:400 14px/1.65 var(--sans); color:var(--lia-copy); }
-.atelier-booking form p.call-hint { font-size:13px; margin-top:-11px; }
-.atelier-booking form p.call-summary { font-weight:500; margin:10px 0 -7px; color:var(--lia-wine); }
-body.la4.couture-edit .atelier-booking .call-fee { font:500 16px/1.5 var(--sans); margin:20px 0; color:var(--lia-wine); }
-body.la4.couture-edit .atelier-booking input[name=preference] { border-color:rgb(70 23 30 / 54%); background:#fffcfa; }
-body.la4.couture-edit .atelier-booking .ce-kicker { font:500 11px/1.55 var(--sans); color:var(--lia-tint); }
 body.la4.couture-edit .atelier-booking form h2 { margin:0; font:400 36px/1.1 var(--lia-serif); letter-spacing:-.03em; }
 body.la4.couture-edit .atelier-booking .sa-button:focus-visible,body.la4.couture-edit .ce-btn:focus-visible { outline-color:var(--lia-wine); }
 body.la4.couture-edit .atelier-booking a, body.la4.couture-edit .lia-promos a { color:var(--lia-wine); text-decoration-color:var(--lia-tint); }
 body.la4.couture-edit .atelier-booking .sa-button:hover { background:#632933; }
-body.la4.couture-edit .design-call .call-intro .call-scope { font-size:14px; }
-body.la4.couture-edit .design-call > p { font-size:14px; margin:0; }
 .atelier-booking :where(legend, span, a) { overflow-wrap:anywhere; }
-@media(min-width:940px) {
-  .atelier-booking.design-call {
-    display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-content:start;
-    gap:16px 8vw; max-width:1250px; padding:clamp(60px,6vw,96px) 6vw;
-  }
-  .design-call .call-intro { grid-area:1/1; margin-bottom:22px; }
-  .design-call > p { grid-column:1; }
-  .design-call form { grid-row:1/6; grid-column:2; margin:0; }
-  body.la4.couture-edit .design-call h1 { font-size:clamp(56px,6.2vw,87px); line-height:.98; }
-}
-@media(max-width:939px) {
-  .atelier-booking { padding:38px 6vw 54px; }
-  body.la4.couture-edit .design-call > p { margin:12px 0; }
-}
 @media(max-width:760px) {
-  body.la4.couture-edit.ce-home .ce-hero { padding-top:clamp(20px,3.4svh,32px); }
-  body.la4.couture-edit.ce-home .ce-hero .ce-hero-ctas { align-items:center; gap:5px; }
-  body.la4.couture-edit.ce-home .ce-hero-photo {
-    width:min(95vw,41svh,455px); margin:-12px -5vw -14px auto;
-  }
-  body.la4.couture-edit.ce-home .ce-hero p.ce-deck { max-width:37ch; margin-bottom:16px; }
-  body.la4.couture-edit.ce-home .consult-action .ce-consultation-note { font-size:clamp(11px,3.05vw,13px); }
   .founder { grid-template-columns:minmax(0,1fr) minmax(0,.82fr); padding:42px 6.2vw; column-gap:3vw; }
   .founder-name h1 { font-size:9.1vw; }
   .founder-perspective h2 { font-size:clamp(25px,4.5vw,32px); }
@@ -123,16 +81,110 @@ body.la4.couture-edit .design-call > p { font-size:14px; margin:0; }
   .founder-perspective p { line-height:1.55; font-size:clamp(13px,3.43vw,15px); }
   .studio-story h2 { font-size:clamp(40px,11vw,57px); }
 }
-@media(max-width:760px) and (max-height:765px) {
-  body.la4.couture-edit.ce-home .ce-header { padding-top:16px; gap:5px 4vw; }
-  body.la4.couture-edit.ce-home .ce-hero .ce-kicker { margin-bottom:9px; }
-  body.la4.couture-edit.ce-home .ce-hero h1 { font-size:min(14vw,8svh); }
-  body.la4.couture-edit.ce-home .ce-hero-photo { width:min(93vw,36svh); align-self:flex-end; margin:-8px -5vw -8px auto; }
-  body.la4.couture-edit.ce-home .ce-hero p.ce-deck { font-size:14px; }
-}
-@media(max-height:630px) and (max-width:760px) {
-  body.la4.couture-edit.ce-home .ce-hero p.ce-deck { display:none; }
-  body.la4.couture-edit.ce-home .ce-hero h1 { font-size:clamp(38px,7.8svh,50px); }
-}
 body.la4.couture-edit [data-holiday] { font:400 13px/1.65 var(--sans)!important; }
 body.la4.couture-edit .inv-mast p.inv-hero-intro { font:400 14px/1.55 var(--sans); text-transform:none; letter-spacing:0; max-width:42ch; margin-inline:auto; }
+
+/* The masthead and wedding title carry the display type. Actions follow the menu. */
+body.la4.couture-edit a.book-signature {
+  display:inline-flex; align-items:center; justify-content:space-between;
+  width:max-content; max-width:100%; gap:1.22em; min-height:50px; padding:13px 0 11px;
+  color:var(--lia-wine); border:0; border-bottom:1px solid currentColor;
+  font:400 clamp(18px,1.5vw,22px)/1.22 var(--sans); letter-spacing:-.03em;
+  text-transform:none; text-decoration:none; text-align:left;
+}
+.book-signature svg { flex:none; width:1.04em; height:1.04em; stroke-width:1.45; }
+.book-entry { margin-top:clamp(34px,4vw,70px); }
+@media (max-width:760px) {
+  body.la4.couture-edit.ce-home .ce-hero { padding-top:clamp(18px,3.8svh,42px); }
+  body.la4.couture-edit.ce-home .ce-hero-photo {
+    width:min(100vw,48svh,530px); align-self:flex-end; margin:-2.3svh -5vw -1svh auto;
+  }
+  .ce-home .book-entry { order:2; width:min(88vw,420px); margin:0 auto; text-align:center; }
+  body.la4.couture-edit.ce-home .ce-hero .ce-footbar { order:3; margin-top:clamp(48px,10svh,98px); }
+}
+@media (max-width:760px) and (max-height:765px) {
+  body.la4.couture-edit.ce-home .ce-header { padding-top:15px; gap:4px 4vw; }
+  body.la4.couture-edit.ce-home .ce-hero .ce-kicker { margin-bottom:9px; }
+  body.la4.couture-edit.ce-home .ce-hero { padding-top:2.5svh; }
+  body.la4.couture-edit.ce-home .ce-hero h1 { font-size:clamp(40px,min(14vw,8svh),70px); }
+  body.la4.couture-edit.ce-home .ce-hero-photo { width:min(100vw,46svh); }
+}
+
+/* The consultation index uses the same three destinations as Services. */
+.directory-page { display:flex; flex-direction:column; min-height:100svh; }
+.consult-directory {
+  display:grid; flex:1; align-items:center; width:100%; margin:auto; max-width:1100px;
+  padding:clamp(54px,7vw,100px) 6vw;
+}
+.call-index h1,.service-calls h2 {
+  font:400 clamp(54px,7.4vw,94px)/1 var(--lia-serif); margin:0 0 .58em;
+  letter-spacing:-.052em; color:var(--lia-wine);
+}
+.service-calls { margin-top:64px; }
+.service-calls h2 { font-size:clamp(36px,4.7vw,62px); }
+.call-list { border-block-start:1px solid var(--lia-rule); }
+body.la4.couture-edit a.call-choice {
+  display:grid; grid-template-columns:minmax(0,1fr) max-content auto;
+  align-items:center; gap:8px clamp(14px,2.4vw,32px); padding:clamp(23px,2.5vw,36px) 0;
+  color:var(--lia-wine); border-bottom:1px solid var(--lia-rule); text-decoration:none;
+  scroll-margin-top:20px;
+}
+.choice-name { font:400 clamp(22px,2.15vw,30px)/1.2 var(--sans); letter-spacing:-.042em; }
+.choice-price { font:400 clamp(17px,1.75vw,24px)/1.2 var(--sans); letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
+#partnership-call .choice-price { font-size:15px; letter-spacing:-.015em; }
+.call-choice svg { display:block; width:20px; height:20px; }
+.choice-note { grid-column:1/-1; font:400 14px/1.5 var(--sans); color:var(--lia-copy); text-wrap:pretty; }
+.fee-unit { font:500 10px/1.5 var(--sans); text-transform:uppercase; letter-spacing:.12em; color:var(--lia-tint); margin:16px 0 0; }
+.quiet-inquiry { font:400 14px/1.5 var(--sans); color:var(--lia-copy); margin:48px 0 0; }
+body.la4.couture-edit .quiet-inquiry a { color:var(--lia-wine); text-decoration:underline; text-underline-offset:5px; }
+.service-calls .atelier-links { margin:16px 0; }
+@media (max-width:670px) {
+ .consult-directory { display:block; padding:clamp(44px,6svh,68px) 6vw; }
+ .call-index h1 { font-size:clamp(46px,14.4vw,74px); margin-bottom:.72em; }
+ .choice-name { font-size:clamp(18px,5.32vw,24px); }
+ .choice-note { font-size:14px; max-width:36ch; }
+ #partnership-call .choice-price { font-size:clamp(12px,3.45vw,15px); }
+ .call-choice svg { width:16px; height:16px; }
+ body.la4.couture-edit a.call-choice { gap:9px 3.2vw; }
+ .quiet-inquiry { margin-top:36px; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .call-choice svg,.book-signature svg { transition:transform .23s ease; }
+ .call-choice:hover svg,.book-signature:hover svg { transform:translate(3px,-3px); }
+ body.la4.couture-edit a.call-choice:hover { border-bottom-color:currentColor; }
+}
+/* Keep the paid services distinct and the consent text legible. */
+body.la4.couture-edit .atelier-booking .call-back {
+ display:inline-flex; align-items:center; gap:10px; min-height:44px;
+ font:500 11px/1.5 var(--sans); text-transform:uppercase; letter-spacing:.09em; text-decoration:none;
+}
+.call-back span { font-size:18px; font-weight:400; }
+.fee-title { display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin:24px 0 16px; }
+body.la4.couture-edit .private-call h1 { font:400 clamp(34px,4.1vw,64px)/1 var(--lia-serif); text-align:left; margin:0; letter-spacing:-.055em; }
+.call-intro .call-fee { font:400 clamp(20px,2.4vw,34px)/1 var(--sans); letter-spacing:-.04em; color:var(--lia-wine); margin:0; }
+.call-intro > p { font:400 15px/1.55 var(--sans); color:var(--lia-copy); margin:8px 0; text-wrap:pretty; }
+.call-intro > .call-schedule, .call-care p { font:400 13px/1.55 var(--sans); color:var(--lia-copy); margin:.6em 0; }
+.call-care { margin-top:24px; }
+body.la4.couture-edit .private-call form h2 {
+ font:500 11px/1.5 var(--sans); letter-spacing:.12em; text-transform:uppercase;
+}
+body.la4.couture-edit .private-call label:not(.atelier-consent) { display:block; font-size:14px; }
+body.la4.couture-edit .private-call input:not([type=checkbox],[type=radio]) {
+ background:transparent; color:var(--lia-ink); padding:6px 0; min-height:42px; font-size:16px;
+ border:0; border-bottom:1px solid var(--lia-tint); border-radius:0;
+}
+.private-call input::placeholder { font-size:14px; color:var(--lia-tint); }
+@media(min-width:940px) {
+ .private-call { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+   grid-template-rows:auto 1fr; column-gap:8vw; max-width:1280px; padding:clamp(60px,6vw,96px) 6vw; }
+ .private-call form { grid-row:1/3; grid-column:2; margin:0; }
+ .private-call .call-care { grid-column:1; }
+ .private-call .fee-title { display:block; }
+ .private-call .call-fee { margin:24px 0; }
+}
+@media(max-width:939px) {
+ .private-call { padding:18px 6vw 54px; }
+ body.la4.couture-edit .private-call h1 { font-size:clamp(31px,9.25vw,58px); }
+ .private-call form { border-top:1px solid var(--lia-rule); margin-top:26px; padding-top:24px; }
+ .private-call .fee-title { margin:18px 0 14px; }
+}
