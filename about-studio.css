@@ -1,0 +1,104 @@
+/* LIA ARMONÍA — About the atelier */
+body.la4.couture-edit.la-about { --edge:max(5.2vw, (100vw - 1440px)/2); }
+.la-about .la-story {
+  --side: var(--edge);
+  --air:clamp(72px,8.4vw,144px);
+  --label: 500 .75rem/1.5 var(--sans);
+  color:var(--lia-wine);
+  background:var(--lia-porcelain);
+}
+.la-story :where(h1,h2,h3,p,figure) {margin:0}
+.la-story :where(h1,h2,h3) {font:400 1rem/1 var(--lia-serif); text-wrap:balance;}
+.la-story .spread {display:grid; margin:0 var(--side); grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap:min(6vw,108px);}
+.la-story .rubric {color:var(--lia-tint); font:var(--label); letter-spacing:.135em;text-transform:uppercase}
+.la-story .prose, .la-story .advice p {
+  color:var(--lia-copy); font:400 clamp(1rem,1.17vw,1.19rem)/1.62 var(--sans);
+  letter-spacing:-.014em; max-width:45ch; text-wrap:pretty;
+}
+.la-story .prose p+p {margin-top:1.04em}
+.la-story h2 {font-size:clamp(3.2rem,6.12vw,80px); line-height:1.04;letter-spacing:-.057em;}
+.la-story .rubric+h2 {margin-top:.34em}
+.la-story figure {overflow:hidden; background:var(--lia-ivory)}
+.la-story img {width:100%;height:100%;object-fit:cover;display:block;}
+body.la-about .la-story a {color:var(--lia-wine)}
+body.la-about .la-story a.quiet-action {
+  display:inline-flex; align-items:center; min-height:44px; margin-top:1.25rem;
+  font:400 1rem/1.45 var(--sans); letter-spacing:-.024em; border-bottom:1px solid currentColor;
+}
+.la-about a:focus-visible {outline:2px solid currentColor;outline-offset:5px}
+.la-story .story-cover {
+  grid-template-areas:'byline picture' 'intro picture';
+  grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  grid-template-rows:auto auto;
+  padding:clamp(36px,3.8vw,72px) 0 clamp(56px,5.2vw,88px);
+  column-gap:min(3.6vw,54px);
+}
+.la-story .colour-portrait {grid-area:picture;aspect-ratio:1229/1536; width:100%;align-self:center;}
+.la-story .colour-portrait img {filter:saturate(.82) contrast(1.02) brightness(1.012);object-position:49% 18%}
+.la-story .byline {grid-area:byline; align-self:end;}
+.la-story h1 {font-size:min(7.7vw,88px);letter-spacing:-.069em; line-height:1;margin: .312em 0 0 -.038em;}
+.la-story h1 span {display:block}
+.la-story #our-craft {text-wrap:initial;}
+.la-story .story-intro {grid-area:intro; margin:clamp(28px,3vw,54px) 0 1.2em; max-width:min(95%,42ch);}
+.la-story .story-question {
+  text-align:center;
+  padding:clamp(76px,8vw,142px) var(--side);
+  border-block:1px solid var(--hairline);
+}
+.la-story .story-question .rubric {color:var(--ink-secondary);}
+.la-story .story-question h2 {max-width:18.5em;margin:.55em auto 0;font-size:clamp(2.8rem,5.18vw,80px);line-height:1.025;letter-spacing:-.044em;}
+.la-story .craft {padding:var(--air) 0;align-items:center;grid-template-columns: .92fr 1fr;column-gap:min(9vw,140px);}
+.la-story .mono-portrait {aspect-ratio: .738; width:100%;background:#c9bcb0;}
+.la-story .mono-portrait img {object-position:50% 1%;filter:sepia(.085) brightness(1.025) contrast(1.04);}
+.la-story .craft-copy .prose {margin-top:2rem}
+.la-story .connections {background:var(--lia-ivory); padding:var(--air) 0;}
+.la-story .connections .spread {align-items:center}
+.la-story .connections h2 {font-size:clamp(3.1rem,5.95vw,80px);}
+.la-story .conversation {padding:var(--air) 0;grid-template-areas:'title info' 'book info'; grid-template-rows:min-content auto;}
+.la-story .ask-title {grid-area:title}
+.la-story .ask-title h2 {font-size:clamp(3rem,5.55vw,78px); text-wrap:initial}
+.la-story .book-row {grid-area:book;margin-top:2.2rem;}
+.la-story .advice {grid-area:info;}
+.la-story .advice-part {border-top:1px solid var(--lia-rule);padding:24px 0;}
+.la-story .advice-part:last-child {padding-bottom:0}
+.la-story .advice h3 {font:400 clamp(1.26rem,1.7vw,1.75rem)/1.2 var(--sans);letter-spacing:-.04em;margin-bottom:.5em}
+.la-story .advice h3 a {display:inline-flex;align-items:center;min-height:44px;margin:-8px 0;}
+@media (hover:hover) {
+  body.la-about .la-story a.quiet-action:hover {color:var(--lia-tint);}
+  body.la-about .la-story .advice a:hover {text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .la-story .craft {column-gap:6vw;grid-template-columns:.94fr 1.06fr;}
+  .la-story .mono-portrait {aspect-ratio:893/1536}
+  .la-story .story-intro {margin-bottom:0}
+}
+@media(max-width:760px){
+  body.la4.couture-edit.la-about {--edge:clamp(20px,6.15vw,36px);}
+  .la-about .la-story {--side:var(--edge);--air:clamp(60px,13vw,88px);}
+  .la-story .spread {grid-template-columns:minmax(0,1fr);column-gap:0;}
+  .la-story .rubric {font-size:.75rem;letter-spacing:.1em}
+  .la-story .story-cover {
+    grid-template-areas:'byline' 'picture' 'intro';
+    padding:clamp(40px,6.2vw,60px) 0 var(--air);
+  }
+  .la-story .byline {text-align:center;}
+  .la-story h1 {font-size:min(15.5vw,82px);margin:.27em 0 0;line-height:1;letter-spacing:-.066em;}
+  .la-story .colour-portrait {margin:clamp(32px,7vw,46px) auto 0;max-width:30rem;}
+  .la-story .story-intro {margin:1.7rem auto 0;max-width:30rem;}
+  .la-story h2,.la-story .connections h2,.la-story .ask-title h2 {font-size:clamp(2.8rem,12.4vw,4.7rem)}
+  .la-story .story-question {padding:var(--air) var(--side);}
+  .la-story .story-question h2 {font-size:clamp(2.15rem,9.2vw,3.6rem); line-height:1.04;margin-top:.7em}
+  .la-story .craft {padding:var(--air) 0;}
+  .la-story .mono-portrait {width:74%;max-width:23rem; justify-self:start;margin:0 0 36px}
+  .la-story .craft-copy .prose,.la-story .connections .prose {margin-top:1.65rem;}
+  .la-story .craft-copy .rubric {font-size:.75rem;letter-spacing:.065em;}
+  .la-story .conversation {grid-template-areas:'title' 'info' 'book';}
+  .la-story .advice {margin-top:2rem;}
+  .la-story .book-row {margin-top:1.65rem}
+}
+@media(min-width:551px) and (max-width:760px) {
+  .la-story .spread {width:min(87vw,30rem);margin:auto;}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.la-story h1,.la-story h2 {overflow-wrap:normal; font-weight:390}

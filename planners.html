@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee4de">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5F2">
 <title>Wedding Planner Edit | LIA ARMONÍA</title><meta name="description" content="Explore a curated collection of destination wedding planners by country, style, services and language. Request a personal introduction through LIA ARMONÍA.">
-<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+
 <style>
 :root{--wine:#261b1d;--paper:#f6f1ea;--stone:#e9e0d7;--ink:#302422;--muted:#756760;--line:#d5c9be}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -14,8 +14,20 @@ dialog{border:0;padding:0;background:#fffaf4;color:var(--ink);width:min(650px,ca
 footer{background:#2c2021;color:#e9dacf;padding:32px clamp(24px,8vw,130px);display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;font-size:11px}
 @media(max-width:950px){.filters{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){header{padding:17px 22px;align-items:flex-start;flex-direction:column}.filters,.grid,.form-grid{grid-template-columns:1fr}.hero{padding:70px 22px}.content{padding:65px 22px}.tabs{padding:0 18px}.tab{padding:20px 14px;letter-spacing:.08em}}
-</style><link rel="stylesheet" href="/lia-ivory.css?v=20270102"></head><body data-lia-palette="studio">
-<header><a href="index.html" class="brand">LIA ARMONÍA</a><nav class="nav"><a href="discover.html">Discover</a><a href="venue-collection.html">Venues</a><a href="planner-partnerships.html">For planners</a><a href="inquiries.html">Inquiries</a></nav></header>
+</style><link rel="stylesheet" href="/lia-ivory.css?v=20270102"><link rel="preload" href="/assets/lia-masthead.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/couture-2028.css?v=1">
+<script defer src="/couture-2028.js?v=1"></script>
+</head><body data-house="collection" data-lia-palette="studio">
+<header id="site-head">
+ <a class="wordmark" href="index.html">LIA ARMONÍA</a>
+ <button type="button" class="menu-trigger" aria-expanded="false" aria-controls="house-menu" hidden>Menu</button>
+ <nav id="house-menu" aria-label="Main"><a href="services.html">Services</a> <a href="/about">About Us</a> <a href="trends.html">The Edit</a> <a href="venue-collection.html">Venues</a> <a href="/partners">Become a Partner</a> <a href="inquiries.html">Inquiries</a></nav>
+ <div class="exchange" role="group" aria-label="Display currency" hidden>
+    <button type="button" data-currency="USD" aria-pressed="true">USD</button><span aria-hidden="true">/</span><button type="button" data-currency="EUR" aria-pressed="false">EUR</button>
+    <span data-exchange-status role="status"></span>
+  </div>
+</header>
 <main><section class="hero"><p class="kicker">LIA ARMONÍA / THE PLANNER EDIT</p><h1>Extraordinary people.<br><em>Exceptional places.</em></h1><p>A considered collection of wedding planning studios, selected for local expertise and creative vision. Explore by destination and ask LIA ARMONÍA for a personal introduction.</p></section>
 <nav class="tabs" aria-label="Discovery collections"><a href="venue-collection.html" class="tab">01 / Wedding Venues</a><a href="planners.html" class="tab active" aria-current="page">02 / Wedding Planners</a></nav>
 <div class="content"><div class="intro"><p class="kicker">PERSONAL DISCOVERY / INTERNATIONAL</p><h2>Find your<br><em>kind of planner.</em></h2><p>Browse profiles personally approved by the studio or describe your vision and let our atelier help you find the right local professional.</p></div>
@@ -27,7 +39,20 @@ footer{background:#2c2021;color:#e9dacf;padding:32px clamp(24px,8vw,130px);displ
 <dialog id="requestDialog"><div class="modal"><button type="button" class="close" id="close" aria-label="Close">×</button><p class="kicker">PRIVATE INTRODUCTION</p><h2 id="requestTitle">Your wedding.<br><em>Our introduction.</em></h2><p>Your message reaches LIA ARMONÍA first. We will review your priorities and seek your permission before sharing your details with a local planner. This is not a reservation or an availability confirmation.</p>
 <form id="requestForm" method="POST" action="/api/atelier-inquiry"><input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off"><input type="hidden" name="planner_id"><input type="hidden" name="planner_name">
 <div class="form-grid"><div class="form-field"><label for="names">Your name *</label><input id="names" name="names" required maxlength="140" autocomplete="name"></div><div class="form-field"><label for="email">Email *</label><input id="email" type="email" name="email" required maxlength="254" autocomplete="email"></div><div class="form-field"><label for="destination">Destination country / region *</label><input id="destination" name="destination" required maxlength="200" placeholder="Italy / Lake Como"></div><div class="form-field"><label for="date">Wedding date / season *</label><input id="date" name="wedding_date" required maxlength="140" placeholder="Summer 2028 / flexible"></div><div class="form-field"><label for="guests">Approx. guests</label><input id="guests" name="guest_count" maxlength="60" placeholder="e.g. 80"></div><div class="form-field"><label for="budget">Overall wedding budget</label><select id="budget" name="overall_budget"><option value="">Still exploring</option><option>Under $50,000</option><option>$50,000–$100,000</option><option>$100,000–$200,000</option><option>$200,000–$400,000</option><option>$400,000+</option></select></div><div class="form-field wide"><label for="vision">Your plans and priorities *</label><textarea id="vision" name="message" rows="4" maxlength="2500" required placeholder="What matters most to you, and what kind of planner would feel right?"></textarea></div><div class="wide"><label class="consent"><input required type="checkbox" name="consent" value="Yes"> I agree to the <a class="link" href="privacy.html" target="_blank" rel="noopener">privacy policy</a> and to being contacted by LIA ARMONÍA about this request. My information will not be sent to a planner without an appropriate notice and permission.</label></div><div class="wide"><button class="cta" id="send" type="submit">Request an introduction ↗</button><p class="status" role="status" id="status" aria-live="polite"></p></div></div></form><div class="success" id="success" hidden></div></div></dialog>
-<footer><span>© LIA ARMONÍA · WEDDING DESIGN ATELIER</span><a href="planner-partnerships.html">Join the planner edit</a><a href="venue-collection.html">Explore venues</a><a href="mailto:atelier@liaarmonia.com">atelier@liaarmonia.com</a></footer>
+<footer id="site-foot">
+ <div class="foot-top"><a href="mailto:atelier@liaarmonia.com">atelier@liaarmonia.com</a>
+ <a href="https://www.instagram.com/lia_armonia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+ <div class="exchange" role="group" aria-label="Display currency" hidden>
+    <button type="button" data-currency="USD" aria-pressed="true">USD</button><span aria-hidden="true">/</span><button type="button" data-currency="EUR" aria-pressed="false">EUR</button>
+    <span data-exchange-status role="status"></span>
+  </div></div>
+ <nav aria-label="Client care and legal">
+  <a href="contact.html">Contact</a><a href="consultations.html">Consultations</a><a href="discover.html">Discover</a><a href="planner-partnerships.html">Join the planner edit</a>
+  <a href="legal-notice.html">Legal notice / Impressum</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  <a href="legal-center.html">Client Care &amp; Legal</a>
+  <a href="withdrawal.html">Withdraw from contract / Vertrag widerrufen</a>
+ </nav>
+</footer>
 <script>
 (()=>{"use strict";
 const list=document.getElementById("profiles"),country=document.getElementById("country"),service=document.getElementById("service"),language=document.getElementById("language"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty"),emptyMessage=document.getElementById("emptyMessage"),dialog=document.getElementById("requestDialog"),form=document.getElementById("requestForm"),status=document.getElementById("status"),send=document.getElementById("send"),success=document.getElementById("success");

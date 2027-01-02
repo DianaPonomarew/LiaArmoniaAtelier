@@ -13,6 +13,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/partners", "destination": "/partners.html" },
     {
       "source": "/design-editions",
       "destination": "/design-editions.html"
